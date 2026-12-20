@@ -23,8 +23,9 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, {'Content-Type': type + '; charset=utf-8', 'Cache-Control': 'no-store'})
     res.end(body)
   } catch {
-    res.writeHead(404, {'Content-Type':'text/plain'})
-    res.end('Page not found')
+    const page = await fs.readFile(path.join(root,'404.html')).catch(()=>null)
+    res.writeHead(404, {'Content-Type':(page ? 'text/html' : 'text/plain')+'; charset=utf-8', 'Cache-Control':'no-store'})
+    res.end(page || 'Page not found')
   }
 })
 module.exports = server

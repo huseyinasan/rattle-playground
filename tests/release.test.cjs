@@ -58,3 +58,21 @@ test('contact is consistent and names only the public alias',()=>{
   assert.equal(graph.find(x=>x['@type']==='WebSite').publisher.email,address)
   assert.ok(read('about/index.md').includes('mailto:'+address))
 })
+
+test('a missing page offers working paths back from any depth and stays out of search',async t=>{
+  const preview = require('../serve.cjs')
+  await new Promise(resolve=>preview.listen(0,'127.0.0.1',resolve))
+  t.after(()=>preview.close())
+  const base = 'http://127.0.0.1:'+preview.address().port
+  const res = await fetch(base+'/experiments/missing/deeper/')
+  assert.equal(res.status,404)
+  assert.match(res.headers.get('content-type'),/^text\/html/)
+  const body = await res.text()
+  assert.equal(body,read('404.html'))
+  assert.match(body,/<meta name="robots" content="noindex">/)
+  for (const route of ['/','/playground/','/review.css','/playground/logo.svg']) {
+    assert.ok(body.includes('"'+route+'"'))
+    assert.equal((await fetch(base+route,{method:'HEAD'})).status,200)
+  }
+  assert.ok(!read('sitemap.xml').includes('/404'))
+})

@@ -7,7 +7,7 @@ const {render} = require('./build.cjs')
 const root = path.resolve(__dirname,'..')
 const sha = data => createHash('sha256').update(data).digest('hex')
 const authored = [
-  'change.js','compare.js','local-links.js','review.css','review.js','scores.js',
+  '404.html','change.js','compare.js','local-links.js','review.css','review.js','scores.js',
   'experiments/guide.js','experiments/guide.css',
   'experiments/checkout/art.js','experiments/checkout/checkout.css','experiments/checkout/steps.js',
   ...['agent.js','app.js','editor-licenses.txt','editor.js','engine.js','examples.js','logo.svg','report.js','style.css']
