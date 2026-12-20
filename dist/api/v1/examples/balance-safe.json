@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "balance-safe",
+  "status": "passed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 65536,
+    "failed": 0,
+    "skipped": 0,
+    "unsafe": 0,
+    "wrong": 0
+  },
+  "firstFailure": null,
+  "sample": {
+    "args": [
+      5,
+      8
+    ],
+    "kind": "ok",
+    "result": 5
+  },
+  "goal": {
+    "rule": "Deduct the price on approval. Leave the entire balance unchanged on a decline.",
+    "counts": {
+      "match": 65536,
+      "mismatch": 0,
+      "excluded": 0,
+      "failure": 0
+    },
+    "sample": {
+      "state": "match",
+      "goal": 5,
+      "result": 5
+    }
+  },
+  "title": "Keep the money on the card",
+  "description": "Keep the stronger promise. Return the original balance when the price is too high.",
+  "url": "https://tryrattle.org/api/v1/examples/balance-safe.json",
+  "citation": "https://tryrattle.org/experiments/balance/#balance-safe",
+  "source": "#[total]\npub fn spend(balance: u8, price: u8) -> u8\n    ensures { (price ≤ balance → result + price ≡ balance) × (balance < price → result ≡ balance) }\n{\n    if price <= balance {\n        balance - price\n    } else {\n        balance\n    }\n}",
+  "parameters": [
+    "balance",
+    "price"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

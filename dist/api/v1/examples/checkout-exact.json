@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "checkout-exact",
+  "status": "failed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 32896,
+    "failed": 32640,
+    "skipped": 0,
+    "unsafe": 0,
+    "wrong": 32640
+  },
+  "firstFailure": {
+    "args": [
+      1,
+      0
+    ],
+    "kind": "post",
+    "result": 0,
+    "expected": 1
+  },
+  "sample": {
+    "args": [
+      100,
+      70
+    ],
+    "kind": "post",
+    "result": 0,
+    "expected": 30
+  },
+  "goal": {
+    "rule": "Return the excess payment, or zero if there is no excess.",
+    "counts": {
+      "match": 32896,
+      "mismatch": 0,
+      "excluded": 0,
+      "failure": 32640
+    },
+    "sample": {
+      "state": "failure",
+      "goal": 30,
+      "result": 0
+    }
+  },
+  "title": "Exact check, unchanged register",
+  "description": "Keep the register returning zero. Change only its promise to require every dollar above the price.",
+  "url": "https://tryrattle.org/api/v1/examples/checkout-exact.json",
+  "citation": "https://tryrattle.org/learn/rattle-vs-rust/#checkout-exact",
+  "source": "#[total]\npub fn change(paid: u8, price: u8) -> u8\n    ensures { result ≡ paid - price }\n{\n    0\n}",
+  "parameters": [
+    "paid",
+    "price"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

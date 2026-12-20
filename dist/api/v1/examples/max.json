@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "max",
+  "status": "passed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 65536,
+    "failed": 0,
+    "skipped": 0,
+    "unsafe": 0,
+    "wrong": 0
+  },
+  "firstFailure": null,
+  "sample": {
+    "args": [
+      42,
+      180
+    ],
+    "kind": "ok",
+    "result": 180
+  },
+  "title": "Maximum of two numbers",
+  "description": "Choose the larger of two bytes. Equal values are allowed.",
+  "url": "https://tryrattle.org/api/v1/examples/max.json",
+  "citation": "https://tryrattle.org/playground/#example-max",
+  "source": "#[total]\npub fn max(x: u8, y: u8) -> u8\n    ensures { result ≡ max x y }\n{\n    if x < y {\n        y\n    } else {\n        x\n    }\n}",
+  "parameters": [
+    "x",
+    "y"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

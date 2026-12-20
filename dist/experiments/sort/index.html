@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- discovery:head -->
+<title>Can an empty list pass a sorting check?</title>
+<meta name="description" content="Sort three prices and see why order and length can both pass after a price is lost. Check all 40 lists in a conceptual JavaScript model.">
+<link rel="canonical" href="https://tryrattle.org/experiments/sort/">
+<link rel="alternate" type="text/markdown" href="https://tryrattle.org/experiments/sort/index.md">
+<link rel="describedby" href="https://tryrattle.org/llms.txt">
+<link rel="api-catalog" href="https://tryrattle.org/.well-known/api-catalog">
+<link rel="service-desc" type="application/json" href="https://tryrattle.org/openapi.json">
+<meta property="og:title" content="Can an empty list pass a sorting check?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryrattle.org/experiments/sort/">
+<meta property="og:site_name" content="Try Rattle">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Sort three prices and see why order and length can both pass after a price is lost. Check all 40 lists in a conceptual JavaScript model.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tryrattle.org/#website","url":"https://tryrattle.org/","name":"Try Rattle","inLanguage":"en"},{"@type":"WebPage","@id":"https://tryrattle.org/experiments/sort/#page","url":"https://tryrattle.org/experiments/sort/","name":"Can an empty list pass a sorting check?","description":"Sort three prices and see why order and length can both pass after a price is lost. Check all 40 lists in a conceptual JavaScript model.","inLanguage":"en","isPartOf":{"@id":"https://tryrattle.org/#website"}}]}</script>
+<!-- /discovery:head -->
+  <link rel="icon" href="../../playground/logo.svg">
+  <link rel="stylesheet" href="../../review.css">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="./sort.css">
+  <script defer src="./lesson.js"></script>
+  <script defer src="./steps.js"></script>
+  <script defer src="../guide.js"></script>
+  <script defer src="./art.js"></script>
+  <script defer src="./sort.js"></script>
+  <script defer src="../../local-links.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../../"><img src="../../playground/logo.svg" alt="" width="34" height="34">Try Rattle</a>
+    <nav><a href="#learn">Learn</a><a href="../../agents/">For agents</a><a class="open" href="../../playground/">Open playground ↗</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="story" id="story">
+    <div class="chapter">
+      <span class="eyebrow">Experiment 05 &nbsp; / &nbsp; Sorting</span>
+      <div id="progress" hidden>
+        <span id="segments" aria-hidden="true"></span>
+        <span id="stage"></span>
+      </div>
+    </div>
+    <!-- discovery:intro -->
+<h1 id="title" tabindex="-1">Where did my prices go?</h1>
+    <p id="lead">You ask a shopping app to sort $2, $1, $1 from low to high. It returns an empty list.</p>
+    <noscript><p>The check only looks for a price lower than the one before it. Does the empty list pass?</p></noscript>
+<!-- /discovery:intro -->
+    <section id="lab" hidden aria-label="Guided experiment">
+      <div class="board">
+        <svg id="scene" aria-hidden="true" focusable="false"></svg>
+        <div class="player" role="group" aria-label="Diagram animation">
+          <button id="play" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><path id="symbol" fill="currentColor"></path></svg>
+            <span id="play-label">Play</span>
+          </button>
+          <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Animation position">
+          <span id="time"></span>
+        </div>
+      </div>
+      <div class="response">
+        <div id="predict">
+          <h2 id="question"></h2>
+          <div class="choices" role="group" aria-labelledby="question">
+            <button id="yes"></button>
+            <button id="no"></button>
+          </div>
+          <p id="feedback" role="status"></p>
+        </div>
+        <div id="review" hidden>
+          <p id="explanation" role="status" aria-atomic="true"></p>
+          <button id="advance" class="action"></button>
+        </div>
+      </div>
+      <div class="paging">
+        <button id="previous" hidden>← Back</button>
+        <a id="balance" href="../balance/">← Gift card</a>
+        <span class="model">JavaScript model</span>
+        <button id="restart" hidden>Start over</button>
+      </div>
+      <div class="notes" id="tools" hidden>
+        <details id="custom">
+          <summary>Change the list</summary>
+          <div id="prices">
+            <label>Length<select id="length"></select></label>
+            <label>First<select class="price"></select></label>
+            <label>Second<select class="price"></select></label>
+            <label>Third<select class="price"></select></label>
+          </div>
+          <div class="presets">
+            <button id="original">$2, $1, $1</button>
+            <button id="equal">$1, $1, $1</button>
+            <button id="empty">Empty list</button>
+          </div>
+          <p id="domain">Choose up to three prices. A $0 price means a free item.</p>
+        </details>
+        <details id="inspect">
+          <summary>See the JavaScript and all 40 checks</summary>
+          <div class="inspection">
+            <div>
+              <p id="rule"></p>
+              <pre><code id="source"></code></pre>
+            </div>
+            <div id="totals"></div>
+          </div>
+          <p class="scope" id="limits"></p>
+          <a href="#findings">Compare the three programs and read the checks ↓</a>
+        </details>
+      </div>
+    </section>
+  </div>
+  <details id="notes" class="notes" open>
+    <summary>Why does an empty list pass the order check?</summary>
+    <!-- discovery:content -->
+<article id="findings" class="lesson"><h2>Why order alone is too weak</h2>
+<p>An empty list has no neighboring prices in the wrong order. Returning [] passes the order check on all 40 inputs. Only 1 result preserves every copy, when the input is already empty.</p><p>The list [2, 1, 1] should become [1, 1, 2]. The output [1, 2, 2] has the right length and is in order, but one $1 became a $2. Count every copy of each price. This count is called its multiplicity.</p><p>All lists of length 0 through 3 made from 0, 1 and 2. Repeats are allowed. There is one empty list, 3 lists of length one, 9 of length two and 27 of length three. No inputs are excluded.</p>
+<p class="scope">This is a conceptual JavaScript model. The Try Rattle interpreter does not support lists. These finite checks produce no formal proof.</p>
+<section id="sort-empty"><h3>Return an empty list</h3><p>Input [2, 1, 1] → output [].</p><p>Of 40 inputs, 40 pass ordering alone, 1 pass ordering with the same length and 1 pass ordering with every copy preserved. 1 of 40 match the independent goal.</p><pre><code>function discard() {
+    return []
+  }</code></pre></section>
+<section id="sort-overwrite"><h3>Copy the highest price over its neighbor</h3><p>Input [2, 1, 1] → output [1, 2, 2].</p><p>Of 40 inputs, 40 pass ordering alone, 40 pass ordering with the same length and 19 pass ordering with every copy preserved. 19 of 40 match the independent goal.</p><pre><code>function overwrite(input) {
+    const out = [...input].sort((a,b)=&gt;a-b)
+    if (out.length&gt;1) out[out.length-2] = out[out.length-1]
+    return out
+  }</code></pre></section>
+<section id="sort-preserve"><h3>Reorder the original prices</h3><p>Input [2, 1, 1] → output [1, 1, 2].</p><p>Of 40 inputs, 40 pass ordering alone, 40 pass ordering with the same length and 40 pass ordering with every copy preserved. 40 of 40 match the independent goal.</p><pre><code>function sortPrices(input) {
+    return [...input].sort((a,b)=&gt;a-b)
+  }</code></pre></section>
+<section id="sort-checks"><h3>How the model checks the output</h3>
+<p>The independent goal rebuilds the list by gathering every 0, then every 1, then every 2. We compare each result with that list.</p>
+<pre><code>function ordered(output) {
+    return output.every((n,i)=&gt;i===0 || output[i-1]&lt;=n)
+  }
+
+function count(list,n) {
+    return list.filter(value=&gt;value===n).length
+  }
+
+function sameCopies(input,output) {
+    return input.length===output.length &amp;&amp;
+      input.every(n=&gt;count(input,n)===count(output,n))
+  }</code></pre>
+<div class="links"><a href="index.md">Markdown</a><a href="../../api/v1/models/sort.json">All 40 lists (JSON)</a><a href="./lesson.js">JavaScript source</a></div></section>
+</article><section class="reading" id="learn"><h2>Continue exploring</h2><ul>
+<li><a href="../../experiments/average/">Can a broken average pass every check?</a></li>
+<li><a href="../../experiments/counter/">What happens after ticket 255?</a></li>
+<li><a href="../../experiments/balance/">Your card was declined. Now what?</a></li>
+
+<li><a href="../../learn/what-is-rattle/">What is Rattle?</a></li>
+<li><a href="../../learn/rattle-vs-rust/">Rattle vs Rust</a></li>
+<li><a href="../../learn/contracts/">How do requires and ensures work in Rattle?</a></li>
+<li><a href="../../learn/hello-world/">How do you print Hello, world! in Rattle?</a></li>
+<li><a href="../../">Where’s my $30 in change?</a></li>
+<li><a href="../../agents/">Use the examples with an AI agent</a></li>
+</ul></section>
+<!-- /discovery:content -->
+  </details>
+</main>
+<footer class="wrap">An independent, open-source learning project. Unaffiliated with Anthropic. <a href="../../about/">About, privacy &amp; licenses</a> <span class="contact"><!-- discovery:contact -->
+<a href="https://github.com/huseyinasan/rattle-playground">Try Rattle on GitHub</a> · <a href="mailto:hello@tryrattle.org">hello@tryrattle.org</a>
+<!-- /discovery:contact --></span></footer>
+</body>
+</html>

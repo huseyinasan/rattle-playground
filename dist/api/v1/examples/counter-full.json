@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "counter-full",
+  "status": "failed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 256,
+    "passed": 255,
+    "failed": 1,
+    "skipped": 0,
+    "unsafe": 1,
+    "wrong": 0
+  },
+  "firstFailure": {
+    "args": [
+      255
+    ],
+    "kind": "range"
+  },
+  "sample": {
+    "args": [
+      255
+    ],
+    "kind": "range"
+  },
+  "goal": {
+    "rule": "Count one more ticket, including when the starting count is 255.",
+    "counts": {
+      "match": 255,
+      "mismatch": 0,
+      "excluded": 0,
+      "failure": 1
+    },
+    "sample": {
+      "state": "failure",
+      "goal": 256
+    }
+  },
+  "title": "Add one to any byte",
+  "description": "Try one more ticket at every starting count from 0 through 255.",
+  "url": "https://tryrattle.org/api/v1/examples/counter-full.json",
+  "citation": "https://tryrattle.org/experiments/counter/#counter-full",
+  "source": "#[total]\npub fn next(n: u8) -> u8\n    ensures { result ≡ n + 1 }\n{\n    n + 1\n}",
+  "parameters": [
+    "n"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

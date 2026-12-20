@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "average-weak",
+  "status": "passed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 65536,
+    "failed": 0,
+    "skipped": 0,
+    "unsafe": 0,
+    "wrong": 0
+  },
+  "firstFailure": null,
+  "sample": {
+    "args": [
+      10,
+      20
+    ],
+    "kind": "ok",
+    "result": 0
+  },
+  "goal": {
+    "rule": "Return the average rounded down.",
+    "counts": {
+      "match": 3,
+      "mismatch": 65533,
+      "excluded": 0,
+      "failure": 0
+    },
+    "sample": {
+      "state": "mismatch",
+      "goal": 15,
+      "result": 0
+    }
+  },
+  "title": "Average with an upper bound",
+  "description": "Always return zero. The promise only puts a ceiling on the answer.",
+  "url": "https://tryrattle.org/api/v1/examples/average-weak.json",
+  "citation": "https://tryrattle.org/experiments/average/#average-weak",
+  "source": "#[total]\npub fn average(a: u8, b: u8) -> u8\n    ensures { result * 2 ≤ a + b }\n{\n    0\n}",
+  "parameters": [
+    "a",
+    "b"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

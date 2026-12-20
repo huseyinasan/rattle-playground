@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "hello",
+  "status": "output",
+  "counts": null,
+  "firstFailure": null,
+  "sample": {
+    "args": [],
+    "output": [
+      "Hello, world!"
+    ]
+  },
+  "title": "Hello world",
+  "description": "Print a literal greeting. This example has no numeric contract.",
+  "url": "https://tryrattle.org/api/v1/examples/hello.json",
+  "citation": "https://tryrattle.org/playground/#example-hello",
+  "source": "#[unconfined]\nfn main() {\n    println!(\"Hello, world!\");\n}",
+  "parameters": [],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

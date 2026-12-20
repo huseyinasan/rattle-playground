@@ -1,0 +1,18 @@
+.model{font:12px var(--mono);color:var(--muted)}
+#prices{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:12px}
+#prices label{font-size:14px;font-weight:500}
+#prices select{display:block;width:100%;height:44px;margin-top:6px;font:16px var(--mono);border-radius:8px;border:1px solid var(--line);padding:6px;background:var(--paper);color:var(--ink)}
+.presets{margin-top:14px;flex-wrap:wrap}
+#notes section:target{outline:2px solid var(--accent);outline-offset:5px;scroll-margin-top:22px}
+#inspect{padding-bottom:12px}
+#inspect:not([open]){padding-bottom:0}
+#findings th:first-child{width:46%}
+#findings pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){
+  #prices{gap:6px}
+  .presets{gap:6px}
+  .presets button{padding:8px;font-size:13px}
+  #advance{padding-inline:14px;width:100%}
+  .model{font-size:11px}
+  #findings th,#findings td{font-size:13px;padding:10px 5px}
+}

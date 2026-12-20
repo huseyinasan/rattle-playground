@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "balance-restricted",
+  "status": "passed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 32896,
+    "failed": 0,
+    "skipped": 32640,
+    "unsafe": 0,
+    "wrong": 0
+  },
+  "firstFailure": null,
+  "sample": {
+    "args": [
+      5,
+      8
+    ],
+    "kind": "skip"
+  },
+  "goal": {
+    "rule": "Deduct the price on approval. Leave the entire balance unchanged on a decline.",
+    "counts": {
+      "match": 32896,
+      "mismatch": 0,
+      "excluded": 32640,
+      "failure": 0
+    },
+    "sample": {
+      "state": "excluded",
+      "goal": 5
+    }
+  },
+  "title": "Check only purchases you can afford",
+  "description": "The original rule excludes every price above the card balance.",
+  "url": "https://tryrattle.org/api/v1/examples/balance-restricted.json",
+  "citation": "https://tryrattle.org/experiments/balance/#balance-restricted",
+  "source": "#[total]\npub fn spend(balance: u8, price: u8) -> u8\n    requires { price ≤ balance }\n    ensures { result + price ≡ balance }\n{\n    balance - price\n}",
+  "parameters": [
+    "balance",
+    "price"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "documentation": "https://tryrattle.org/agents/",
+  "examples": [
+    {
+      "exampleId": "max",
+      "title": "Maximum of two numbers",
+      "description": "Choose the larger of two bytes. Equal values are allowed.",
+      "url": "https://tryrattle.org/api/v1/examples/max.json",
+      "citation": "https://tryrattle.org/playground/#example-max"
+    },
+    {
+      "exampleId": "spend",
+      "title": "Spend a balance",
+      "description": "Subtract a price only when it does not exceed the balance.",
+      "url": "https://tryrattle.org/api/v1/examples/spend.json",
+      "citation": "https://tryrattle.org/playground/#example-spend"
+    },
+    {
+      "exampleId": "distance",
+      "title": "Absolute difference",
+      "description": "Compute the gap between two bytes in either order.",
+      "url": "https://tryrattle.org/api/v1/examples/distance.json",
+      "citation": "https://tryrattle.org/playground/#example-distance"
+    },
+    {
+      "exampleId": "half",
+      "title": "Halve an even number",
+      "description": "Halve an even byte. Odd values fall outside the contract.",
+      "url": "https://tryrattle.org/api/v1/examples/half.json",
+      "citation": "https://tryrattle.org/playground/#example-half"
+    },
+    {
+      "exampleId": "broken",
+      "title": "Broken maximum",
+      "description": "See a counterexample when both branches return the first value.",
+      "url": "https://tryrattle.org/api/v1/examples/broken.json",
+      "citation": "https://tryrattle.org/playground/#example-broken"
+    },
+    {
+      "exampleId": "double",
+      "title": "Overflow error",
+      "description": "Find the first byte that overflows when doubled.",
+      "url": "https://tryrattle.org/api/v1/examples/double.json",
+      "citation": "https://tryrattle.org/playground/#example-double"
+    },
+    {
+      "exampleId": "hello",
+      "title": "Hello world",
+      "description": "Print a literal greeting. This example has no numeric contract.",
+      "url": "https://tryrattle.org/api/v1/examples/hello.json",
+      "citation": "https://tryrattle.org/playground/#example-hello"
+    },
+    {
+      "exampleId": "score-a",
+      "title": "High score fix A · Narrow the inputs",
+      "description": "The program promises the higher score only when the old record is at least as high as the incoming score. It always returns the old record.",
+      "url": "https://tryrattle.org/api/v1/examples/score-a.json",
+      "citation": "https://tryrattle.org/#score-a"
+    },
+    {
+      "exampleId": "score-b",
+      "title": "High score fix B · Change the promise",
+      "description": "The program only promises never to lower the record. It ignores every new high score.",
+      "url": "https://tryrattle.org/api/v1/examples/score-b.json",
+      "citation": "https://tryrattle.org/#score-b"
+    },
+    {
+      "exampleId": "score-c",
+      "title": "High score fix C · Change the calculation",
+      "description": "The program promises the higher score for every pair and selects it by comparison.",
+      "url": "https://tryrattle.org/api/v1/examples/score-c.json",
+      "citation": "https://tryrattle.org/#score-c"
+    },
+    {
+      "exampleId": "average-weak",
+      "title": "Average with an upper bound",
+      "description": "Always return zero. The promise only puts a ceiling on the answer.",
+      "url": "https://tryrattle.org/api/v1/examples/average-weak.json",
+      "citation": "https://tryrattle.org/experiments/average/#average-weak"
+    },
+    {
+      "exampleId": "average-exact",
+      "title": "Average with an exact promise",
+      "description": "Keep returning zero. Now the answer must equal the average rounded down.",
+      "url": "https://tryrattle.org/api/v1/examples/average-exact.json",
+      "citation": "https://tryrattle.org/experiments/average/#average-exact"
+    },
+    {
+      "exampleId": "average-naive",
+      "title": "Average by adding first",
+      "description": "Add the inputs before dividing by two. The sum must fit in one byte.",
+      "url": "https://tryrattle.org/api/v1/examples/average-naive.json",
+      "citation": "https://tryrattle.org/experiments/average/#average-naive"
+    },
+    {
+      "exampleId": "average-safe",
+      "title": "Average by halving first",
+      "description": "Halve each input first. Two odd inputs each leave a half, which together add one whole unit.",
+      "url": "https://tryrattle.org/api/v1/examples/average-safe.json",
+      "citation": "https://tryrattle.org/experiments/average/#average-safe"
+    },
+    {
+      "exampleId": "change-a",
+      "title": "Change fix A · Only check exact payments",
+      "description": "When you pay the exact price, zero is right. Every payment above the price is outside this check.",
+      "url": "https://tryrattle.org/api/v1/examples/change-a.json",
+      "citation": "https://tryrattle.org/#change-a"
+    },
+    {
+      "exampleId": "change-b",
+      "title": "Change fix B · Set a limit on change",
+      "description": "Giving back zero always stays under the limit. The rule never says the cashier has to return every extra dollar.",
+      "url": "https://tryrattle.org/api/v1/examples/change-b.json",
+      "citation": "https://tryrattle.org/#change-b"
+    },
+    {
+      "exampleId": "change-c",
+      "title": "Change fix C · Give back the difference",
+      "description": "The rule specifies the exact amount. The program checks that the payment covers the price before subtracting, so the result never goes below zero.",
+      "url": "https://tryrattle.org/api/v1/examples/change-c.json",
+      "citation": "https://tryrattle.org/#change-c"
+    },
+    {
+      "exampleId": "counter-full",
+      "title": "Add one to any byte",
+      "description": "Try one more ticket at every starting count from 0 through 255.",
+      "url": "https://tryrattle.org/api/v1/examples/counter-full.json",
+      "citation": "https://tryrattle.org/experiments/counter/#counter-full"
+    },
+    {
+      "exampleId": "counter-guarded",
+      "title": "Require a starting count below 255",
+      "description": "Keep the calculation and its promise. Only the permitted starting counts change.",
+      "url": "https://tryrattle.org/api/v1/examples/counter-guarded.json",
+      "citation": "https://tryrattle.org/experiments/counter/#counter-guarded"
+    },
+    {
+      "exampleId": "balance-restricted",
+      "title": "Check only purchases you can afford",
+      "description": "The original rule excludes every price above the card balance.",
+      "url": "https://tryrattle.org/api/v1/examples/balance-restricted.json",
+      "citation": "https://tryrattle.org/experiments/balance/#balance-restricted"
+    },
+    {
+      "exampleId": "balance-weak",
+      "title": "Include declines with a subtraction rule",
+      "description": "The code returns zero on a decline. Subtraction in this contract stops at zero, so the check accepts it.",
+      "url": "https://tryrattle.org/api/v1/examples/balance-weak.json",
+      "citation": "https://tryrattle.org/experiments/balance/#balance-weak"
+    },
+    {
+      "exampleId": "balance-exact",
+      "title": "Require the original balance on a decline",
+      "description": "Keep returning zero on a decline. Change only the promise to protect the balance.",
+      "url": "https://tryrattle.org/api/v1/examples/balance-exact.json",
+      "citation": "https://tryrattle.org/experiments/balance/#balance-exact"
+    },
+    {
+      "exampleId": "balance-safe",
+      "title": "Keep the money on the card",
+      "description": "Keep the stronger promise. Return the original balance when the price is too high.",
+      "url": "https://tryrattle.org/api/v1/examples/balance-safe.json",
+      "citation": "https://tryrattle.org/experiments/balance/#balance-safe"
+    },
+    {
+      "exampleId": "checkout-exact",
+      "title": "Exact check, unchanged register",
+      "description": "Keep the register returning zero. Change only its promise to require every dollar above the price.",
+      "url": "https://tryrattle.org/api/v1/examples/checkout-exact.json",
+      "citation": "https://tryrattle.org/learn/rattle-vs-rust/#checkout-exact"
+    }
+  ],
+  "models": [
+    {
+      "id": "sort",
+      "url": "https://tryrattle.org/api/v1/models/sort.json",
+      "citation": "https://tryrattle.org/experiments/sort/#findings",
+      "scope": "conceptual-javascript"
+    }
+  ]
+}

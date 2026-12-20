@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf8">
+<!-- discovery:head -->
+<title>Rattle Playground | Run and check examples</title>
+<meta name="description" content="Edit a small Rattle function in your browser. Explore seven examples, check all byte inputs and find counterexamples without installing a compiler.">
+<link rel="canonical" href="https://tryrattle.org/playground/">
+<link rel="alternate" type="text/markdown" href="https://tryrattle.org/playground/index.md">
+<link rel="describedby" href="https://tryrattle.org/llms.txt">
+<link rel="api-catalog" href="https://tryrattle.org/.well-known/api-catalog">
+<link rel="service-desc" type="application/json" href="https://tryrattle.org/openapi.json">
+<meta property="og:title" content="Rattle Playground | Run and check examples">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryrattle.org/playground/">
+<meta property="og:site_name" content="Try Rattle">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Edit a small Rattle function in your browser. Explore seven examples, check all byte inputs and find counterexamples without installing a compiler.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tryrattle.org/#website","url":"https://tryrattle.org/","name":"Try Rattle","inLanguage":"en"},{"@type":"WebApplication","@id":"https://tryrattle.org/playground/#page","url":"https://tryrattle.org/playground/","name":"Rattle Playground | Run and check examples","description":"Edit a small Rattle function in your browser. Explore seven examples, check all byte inputs and find counterexamples without installing a compiler.","inLanguage":"en","isPartOf":{"@id":"https://tryrattle.org/#website"},"applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true}]}</script>
+<!-- /discovery:head -->
+<link rel="icon" href="./logo.svg">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./editor.js"></script>
+<script defer src="./engine.js"></script>
+<script defer src="./examples.js"></script>
+<script defer src="./app.js"></script>
+<script defer src="./report.js"></script>
+<script defer src="./agent.js"></script>
+<script defer src="../local-links.js"></script>
+</head>
+<body>
+<noscript><p class="shell">Enable JavaScript to edit and run code, or read the examples below.</p></noscript>
+<header><div class="shell top">
+  <h1 class="brand-title"><a class="brand" href="../" aria-label="Back to the change experiment"><img src="./logo.svg#light" width="35" height="35" alt=""><img src="./logo.svg#dark" width="35" height="35" alt="">Rattle<span>Playground</span></a></h1>
+  <nav>
+    <button id="guide" data-title="guide"><i data-i="book"></i><span data-t="guide">Guide</span></button>
+    <a data-title="repo" href="https://github.com/anthropics/rattle" target="_blank" rel="noopener noreferrer"><i data-i="github"></i><span>Rattle source</span></a>
+    <div class="sep"></div>
+    <button id="theme" data-title="theme"><i data-i="moon"></i></button>
+  </nav>
+</div></header>
+<main class="shell">
+  <div class="tools">
+    <div class="pick">
+      <button id="choose" aria-expanded="false" aria-controls="menu" class="btn"><i data-i="layers"></i><span data-t="examples">Examples</span><i data-i="chevron"></i></button>
+      <div id="menu" hidden></div>
+    </div>
+    <span id="exampleTitle"></span>
+    <div class="spacer"></div>
+    <button id="reset" class="tool" data-title="reset"><i data-i="reset"></i></button>
+    <button id="download" class="tool" data-title="download"><i data-i="download"></i></button>
+    <div class="sep"></div>
+    <button id="share" class="btn" data-title="copyLink"><i data-i="link"></i><span data-t="share">Share</span></button>
+    <button id="go" class="btn main" data-title="go"><i data-i="play"></i><span data-t="go">Run</span><kbd>⌘ ↵</kbd></button>
+  </div>
+  <div id="panes">
+    <section id="edit" class="panel">
+      <div class="bar filebar">
+        <div id="tab"><i data-i="code"></i><span id="filename">max.rt</span><b id="changed" hidden></b></div>
+        <div class="spacer"></div>
+        <button id="copy" data-title="copy"><i data-i="copy"></i></button>
+        <button id="expand" data-title="expand"><i data-i="expand"></i></button>
+      </div>
+      <span id="editorKeys" hidden>Tab indents. Press Escape then Tab to leave the editor.</span>
+      <div id="editor"></div>
+      <div class="linebox"><div id="symbols"></div><span id="pos"></span></div>
+      <div class="sample">
+        <h2><i data-i="terminal"></i><span data-t="call">Try the function</span></h2>
+        <div id="params"></div>
+        <div id="output" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="right" class="panel">
+      <div class="bar checks">
+        <i data-i="shield"></i><h2 data-t="checks">Input checks</h2><div class="spacer"></div><span id="duration"></span>
+        <button class="info" data-title="what"><i data-i="info"></i></button>
+      </div>
+      <div id="results" aria-live="polite"></div>
+    </section>
+  </div>
+  <footer><button class="info"><i data-i="cpu"></i><span data-t="subset">Independent Rattle subset · Runs locally · No AnTT proofs</span></button><span id="saved"></span></footer>
+  <!-- discovery:content -->
+<section class="examples-guide" id="examples-guide"><h2>How the Rattle playground works</h2>
+<p>Run one small Rattle function with one or two byte inputs. The interpreter enumerates 256 values or 65,536 pairs. It skips inputs outside the precondition and checks each eligible calculation against the postcondition. Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.</p>
+<div class="links"><a href="../experiments/average/">Average experiment</a><a href="../experiments/counter/">Ticket counter</a><a href="../experiments/balance/">Gift card</a><a href="../experiments/sort/">Sorting model</a><a href="../learn/what-is-rattle/">What is Rattle?</a><a href="../learn/rattle-vs-rust/">Rattle vs Rust</a><a href="../learn/contracts/">Contracts</a><a href="../learn/hello-world/">Hello world</a><a href="../agents/">For agents</a><a href="./index.md">Markdown</a><a href="../about/">About, privacy &amp; licenses</a><a href="https://github.com/huseyinasan/rattle-playground">Try Rattle on GitHub</a><a href="mailto:hello@tryrattle.org">hello@tryrattle.org</a></div>
+<h2>Seven examples to try</h2>
+<section id="example-max"><h3>Maximum of two numbers</h3><p>Choose the larger of two bytes. Equal values are allowed. 65,536 of 65,536 input combinations pass the contract, 0 are excluded and 0 fail. For (42, 180), the function returns 180.</p>
+<details><summary>Read the original code</summary><pre><code>#[total]
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ max x y }
+{
+    if x &lt; y {
+        y
+    } else {
+        x
+    }
+}</code></pre></details>
+<div class="links"><a href="#code=eyJpbmRleCI6MCwiY29kZSI6IiNbdG90YWxdXG5wdWIgZm4gbWF4KHg6IHU4LCB5OiB1OCkgLT4gdThcbiAgICBlbnN1cmVzIHsgcmVzdWx0IOKJoSBtYXggeCB5IH1cbntcbiAgICBpZiB4IDwgeSB7XG4gICAgICAgIHlcbiAgICB9IGVsc2Uge1xuICAgICAgICB4XG4gICAgfVxufSIsImFyZ3MiOls0MiwxODBdfQ">Try this example</a><a href="../api/v1/examples/max.json">JSON data</a></div></section>
+<section id="example-spend"><h3>Spend a balance</h3><p>Subtract a price only when it does not exceed the balance. 32,896 of 65,536 input combinations pass the contract, 32,640 are excluded and 0 fail. For (100, 30), the function returns 70.</p>
+<details><summary>Read the original code</summary><pre><code>#[total]
+pub fn spend(balance: u8, price: u8) -&gt; u8
+    requires { price ≤ balance }
+    ensures { result + price ≡ balance }
+{
+    balance - price
+}</code></pre></details>
+<div class="links"><a href="#code=eyJpbmRleCI6MCwiY29kZSI6IiNbdG90YWxdXG5wdWIgZm4gc3BlbmQoYmFsYW5jZTogdTgsIHByaWNlOiB1OCkgLT4gdThcbiAgICByZXF1aXJlcyB7IHByaWNlIOKJpCBiYWxhbmNlIH1cbiAgICBlbnN1cmVzIHsgcmVzdWx0ICsgcHJpY2Ug4omhIGJhbGFuY2UgfVxue1xuICAgIGJhbGFuY2UgLSBwcmljZVxufSIsImFyZ3MiOlsxMDAsMzBdfQ">Try this example</a><a href="../api/v1/examples/spend.json">JSON data</a></div></section>
+<section id="example-distance"><h3>Absolute difference</h3><p>Compute the gap between two bytes in either order. 65,536 of 65,536 input combinations pass the contract, 0 are excluded and 0 fail. For (90, 28), the function returns 62.</p>
+<details><summary>Read the original code</summary><pre><code>#[total]
+pub fn distance(a: u8, b: u8) -&gt; u8
+    ensures {
+        (a + result ≡ b) ⊎ (b + result ≡ a)
+    }
+{
+    if a &lt; b {
+        b - a
+    } else {
+        a - b
+    }
+}</code></pre></details>
+<div class="links"><a href="#code=eyJpbmRleCI6MCwiY29kZSI6IiNbdG90YWxdXG5wdWIgZm4gZGlzdGFuY2UoYTogdTgsIGI6IHU4KSAtPiB1OFxuICAgIGVuc3VyZXMge1xuICAgICAgICAoYSArIHJlc3VsdCDiiaEgYikg4oqOIChiICsgcmVzdWx0IOKJoSBhKVxuICAgIH1cbntcbiAgICBpZiBhIDwgYiB7XG4gICAgICAgIGIgLSBhXG4gICAgfSBlbHNlIHtcbiAgICAgICAgYSAtIGJcbiAgICB9XG59IiwiYXJncyI6WzkwLDI4XX0">Try this example</a><a href="../api/v1/examples/distance.json">JSON data</a></div></section>
+<section id="example-half"><h3>Halve an even number</h3><p>Halve an even byte. Odd values fall outside the contract. 128 of 256 input combinations pass the contract, 128 are excluded and 0 fail. For (86), the function returns 43.</p>
+<details><summary>Read the original code</summary><pre><code>#[total]
+pub fn half(even: u8) -&gt; u8
+    requires { even % 2 ≡ 0 }
+    ensures { result + result ≡ even }
+{
+    even / 2
+}</code></pre></details>
+<div class="links"><a href="#code=eyJpbmRleCI6MCwiY29kZSI6IiNbdG90YWxdXG5wdWIgZm4gaGFsZihldmVuOiB1OCkgLT4gdThcbiAgICByZXF1aXJlcyB7IGV2ZW4gJSAyIOKJoSAwIH1cbiAgICBlbnN1cmVzIHsgcmVzdWx0ICsgcmVzdWx0IOKJoSBldmVuIH1cbntcbiAgICBldmVuIC8gMlxufSIsImFyZ3MiOls4Nl19">Try this example</a><a href="../api/v1/examples/half.json">JSON data</a></div></section>
+<section id="example-broken"><h3>Broken maximum</h3><p>See a counterexample when both branches return the first value. 32,896 of 65,536 input combinations pass the contract, 0 are excluded and 32,640 fail. The first failure occurs at (0, 1). Expected 1, got 0.</p>
+<details><summary>Read the original code</summary><pre><code>#[total]
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ max x y }
+{
+    if x &lt; y {
+        x
+    } else {
+        x
+    }
+}</code></pre></details>
+<div class="links"><a href="#code=eyJpbmRleCI6MCwiY29kZSI6IiNbdG90YWxdXG5wdWIgZm4gbWF4KHg6IHU4LCB5OiB1OCkgLT4gdThcbiAgICBlbnN1cmVzIHsgcmVzdWx0IOKJoSBtYXggeCB5IH1cbntcbiAgICBpZiB4IDwgeSB7XG4gICAgICAgIHhcbiAgICB9IGVsc2Uge1xuICAgICAgICB4XG4gICAgfVxufSIsImFyZ3MiOlsxNCwxNzBdfQ">Try this example</a><a href="../api/v1/examples/broken.json">JSON data</a></div></section>
+<section id="example-double"><h3>Overflow error</h3><p>Find the first byte that overflows when doubled. 128 of 256 input combinations pass the contract, 0 are excluded and 128 fail. The first failure occurs at (128). The calculation exceeds the byte range.</p>
+<details><summary>Read the original code</summary><pre><code>#[total]
+pub fn double(n: u8) -&gt; u8
+    ensures { result ≡ n + n }
+{
+    n + n
+}</code></pre></details>
+<div class="links"><a href="#code=eyJpbmRleCI6MCwiY29kZSI6IiNbdG90YWxdXG5wdWIgZm4gZG91YmxlKG46IHU4KSAtPiB1OFxuICAgIGVuc3VyZXMgeyByZXN1bHQg4omhIG4gKyBuIH1cbntcbiAgICBuICsgblxufSIsImFyZ3MiOlsxNTBdfQ">Try this example</a><a href="../api/v1/examples/double.json">JSON data</a></div></section>
+<section id="example-hello"><h3>Hello world</h3><p>Print a literal greeting. This example has no numeric contract. The console prints the line “Hello, world!” and performs no numeric contract check.</p>
+<details><summary>Read the original code</summary><pre><code>#[unconfined]
+fn main() {
+    println!(&quot;Hello, world!&quot;);
+}</code></pre></details>
+<div class="links"><a href="#code=eyJpbmRleCI6MCwiY29kZSI6IiNbdW5jb25maW5lZF1cbmZuIG1haW4oKSB7XG4gICAgcHJpbnRsbiEoXCJIZWxsbywgd29ybGQhXCIpO1xufSIsImFyZ3MiOltdfQ">Try this example</a><a href="../api/v1/examples/hello.json">JSON data</a></div></section>
+<a href="https://github.com/anthropics/rattle">Upstream Rattle repository ↗</a></section>
+<!-- /discovery:content -->
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="bar"><h2 id="modalTitle"></h2><div class="spacer"></div><button id="close" data-title="close"><i data-i="x"></i></button></div><div id="body"></div></dialog>
+</body></html>

@@ -1,0 +1,748 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Try Rattle examples",
+    "version": "1.0.0",
+    "description": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs."
+  },
+  "servers": [
+    {
+      "url": "https://tryrattle.org"
+    }
+  ],
+  "paths": {
+    "/api/v1/models/sort.json": {
+      "get": {
+        "operationId": "getSortModel",
+        "summary": "Inspect all 40 lists in a conceptual JavaScript sorting model",
+        "responses": {
+          "200": {
+            "description": "Published educational data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SortModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/index.json": {
+      "get": {
+        "operationId": "listRattleExamples",
+        "summary": "List public examples and links to the lessons and guides that cite them",
+        "responses": {
+          "200": {
+            "description": "Published educational data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/examples/{id}.json": {
+      "get": {
+        "operationId": "getRattleExample",
+        "summary": "Read source, a sample and precomputed finite checks for a published example",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "max",
+                "spend",
+                "distance",
+                "half",
+                "broken",
+                "double",
+                "hello",
+                "score-a",
+                "score-b",
+                "score-c",
+                "average-weak",
+                "average-exact",
+                "average-naive",
+                "average-safe",
+                "change-a",
+                "change-b",
+                "change-c",
+                "counter-full",
+                "counter-guarded",
+                "balance-restricted",
+                "balance-weak",
+                "balance-exact",
+                "balance-safe",
+                "checkout-exact"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published educational data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Example"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown example ID"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Catalog": {
+        "type": "object",
+        "required": [
+          "version",
+          "scope",
+          "formalProof",
+          "documentation",
+          "examples"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "const": 1
+          },
+          "scope": {
+            "type": "string",
+            "const": "finite-rattle-subset"
+          },
+          "formalProof": {
+            "type": "boolean",
+            "const": false
+          },
+          "documentation": {
+            "type": "string",
+            "format": "uri"
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "exampleId",
+                "title",
+                "description",
+                "url",
+                "citation"
+              ],
+              "properties": {
+                "exampleId": {
+                  "type": "string",
+                  "enum": [
+                    "max",
+                    "spend",
+                    "distance",
+                    "half",
+                    "broken",
+                    "double",
+                    "hello",
+                    "score-a",
+                    "score-b",
+                    "score-c",
+                    "average-weak",
+                    "average-exact",
+                    "average-naive",
+                    "average-safe",
+                    "change-a",
+                    "change-b",
+                    "change-c",
+                    "counter-full",
+                    "counter-guarded",
+                    "balance-restricted",
+                    "balance-weak",
+                    "balance-exact",
+                    "balance-safe",
+                    "checkout-exact"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "citation": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "url",
+                "citation",
+                "scope"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "const": "sort"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "citation": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "scope": {
+                  "type": "string",
+                  "const": "conceptual-javascript"
+                }
+              }
+            }
+          }
+        }
+      },
+      "SortModel": {
+        "type": "object",
+        "required": [
+          "version",
+          "scope",
+          "formalProof",
+          "limits",
+          "domain",
+          "goal",
+          "citation",
+          "checks",
+          "variants"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "const": 1
+          },
+          "scope": {
+            "type": "string",
+            "const": "conceptual-javascript"
+          },
+          "formalProof": {
+            "type": "boolean",
+            "const": false
+          },
+          "limits": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string",
+            "format": "uri"
+          },
+          "checks": {
+            "type": "string"
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "source",
+                "citation",
+                "sample",
+                "counts",
+                "cases"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "citation": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "sample": {
+                  "type": "object",
+                  "required": [
+                    "input",
+                    "output",
+                    "expected",
+                    "ordered",
+                    "sameLength",
+                    "sameCopies",
+                    "matches"
+                  ],
+                  "properties": {
+                    "input": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2
+                        ]
+                      },
+                      "maxItems": 3
+                    },
+                    "output": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2
+                        ]
+                      },
+                      "maxItems": 3
+                    },
+                    "expected": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2
+                        ]
+                      },
+                      "maxItems": 3
+                    },
+                    "ordered": {
+                      "type": "boolean"
+                    },
+                    "sameLength": {
+                      "type": "boolean"
+                    },
+                    "sameCopies": {
+                      "type": "boolean"
+                    },
+                    "matches": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "counts": {
+                  "type": "object",
+                  "required": [
+                    "total",
+                    "order",
+                    "orderAndLength",
+                    "orderAndCopies",
+                    "correct"
+                  ],
+                  "properties": {
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "order": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "orderAndLength": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "orderAndCopies": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "correct": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "cases": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "input",
+                      "output",
+                      "expected",
+                      "ordered",
+                      "sameLength",
+                      "sameCopies",
+                      "matches"
+                    ],
+                    "properties": {
+                      "input": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "enum": [
+                            0,
+                            1,
+                            2
+                          ]
+                        },
+                        "maxItems": 3
+                      },
+                      "output": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "enum": [
+                            0,
+                            1,
+                            2
+                          ]
+                        },
+                        "maxItems": 3
+                      },
+                      "expected": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "enum": [
+                            0,
+                            1,
+                            2
+                          ]
+                        },
+                        "maxItems": 3
+                      },
+                      "ordered": {
+                        "type": "boolean"
+                      },
+                      "sameLength": {
+                        "type": "boolean"
+                      },
+                      "sameCopies": {
+                        "type": "boolean"
+                      },
+                      "matches": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Example": {
+        "type": "object",
+        "required": [
+          "exampleId",
+          "title",
+          "description",
+          "url",
+          "citation",
+          "version",
+          "scope",
+          "formalProof",
+          "source",
+          "parameters",
+          "limits",
+          "languageGuide",
+          "status",
+          "counts",
+          "sample",
+          "firstFailure"
+        ],
+        "properties": {
+          "exampleId": {
+            "type": "string",
+            "enum": [
+              "max",
+              "spend",
+              "distance",
+              "half",
+              "broken",
+              "double",
+              "hello",
+              "score-a",
+              "score-b",
+              "score-c",
+              "average-weak",
+              "average-exact",
+              "average-naive",
+              "average-safe",
+              "change-a",
+              "change-b",
+              "change-c",
+              "counter-full",
+              "counter-guarded",
+              "balance-restricted",
+              "balance-weak",
+              "balance-exact",
+              "balance-safe",
+              "checkout-exact"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "citation": {
+            "type": "string",
+            "format": "uri"
+          },
+          "version": {
+            "type": "integer",
+            "const": 1
+          },
+          "scope": {
+            "type": "string",
+            "const": "finite-rattle-subset"
+          },
+          "formalProof": {
+            "type": "boolean",
+            "const": false
+          },
+          "source": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limits": {
+            "type": "string"
+          },
+          "languageGuide": {
+            "type": "string",
+            "format": "uri"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "output",
+              "passed",
+              "failed",
+              "no-postcondition",
+              "no-eligible-inputs"
+            ]
+          },
+          "hasPostcondition": {
+            "type": "boolean"
+          },
+          "counts": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "total",
+                  "passed",
+                  "failed",
+                  "skipped",
+                  "unsafe",
+                  "wrong"
+                ],
+                "properties": {
+                  "total": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "passed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "failed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "skipped": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unsafe": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "wrong": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sample": {
+            "type": "object",
+            "required": [
+              "args"
+            ],
+            "properties": {
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "maxItems": 2
+              },
+              "kind": {
+                "type": "string"
+              },
+              "result": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "expected": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "output": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "firstFailure": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "args"
+                ],
+                "properties": {
+                  "args": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "maxItems": 2
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "result": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "expected": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "output": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "goal": {
+            "type": "object",
+            "required": [
+              "rule",
+              "counts",
+              "sample"
+            ],
+            "properties": {
+              "rule": {
+                "type": "string"
+              },
+              "counts": {
+                "type": "object",
+                "required": [
+                  "match",
+                  "mismatch",
+                  "excluded",
+                  "failure"
+                ],
+                "properties": {
+                  "match": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "mismatch": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "excluded": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "failure": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "sample": {
+                "type": "object",
+                "required": [
+                  "state",
+                  "goal"
+                ],
+                "properties": {
+                  "state": {
+                    "type": "string"
+                  },
+                  "goal": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "result": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "description": "Independent change, high-score, ticket count, card balance or rounded-down average goal. Mismatch counts only passing results. Failure includes arithmetic errors and failed postconditions."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  Link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/api/v1/*
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/openapi.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/downloads/tryrattle-check.cjs
+  Content-Disposition: attachment; filename="tryrattle-check.cjs"
+  Content-Type: text/plain; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/experiments/average/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/experiments/average/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/experiments/counter/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/experiments/counter/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/experiments/balance/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/experiments/balance/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/experiments/sort/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/experiments/sort/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/playground/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/playground/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/learn/what-is-rattle/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/learn/what-is-rattle/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/learn/rattle-vs-rust/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/learn/rattle-vs-rust/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/learn/contracts/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/learn/contracts/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/learn/hello-world/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/learn/hello-world/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/agents/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/agents/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/about/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://tryrattle.org/about/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff

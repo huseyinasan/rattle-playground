@@ -1,0 +1,26 @@
+name: Suggest an experiment
+description: Propose a short lesson or a question to explore in the browser.
+title: "[Experiment] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can start with a question in plain English. Code is optional.
+  - type: textarea
+    id: question
+    attributes:
+      label: What should a learner discover?
+      placeholder: What happens when doubling a number gives a result too large for a byte?
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: What could they try?
+      description: Suggest an example, a change to a rule or two inputs to compare.
+      placeholder: Try 127 and 128, then restrict the input to numbers below 128.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would you expect to see?
+      description: Explain any results or skipped inputs you expect. The browser only checks the modeled input range.

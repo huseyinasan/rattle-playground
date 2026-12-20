@@ -1,0 +1,23 @@
+{
+  "name": "tryrattle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Learn to read Rattle contracts through small, interactive experiments.",
+  "license": "Apache-2.0",
+  "homepage": "https://tryrattle.org/",
+  "repository": "github:huseyinasan/rattle-playground",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node serve.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "bundle:editor": "node bundle.cjs",
+    "build": "node scripts/build.cjs",
+    "check:generated": "node scripts/build.cjs --check",
+    "check:example": "node scripts/check.cjs",
+    "audit:site": "node scripts/audit.cjs",
+    "release:check": "node scripts/release.cjs",
+    "release:prepare": "npm run check:generated && npm test && node scripts/release.cjs --prepare"
+  }
+}

@@ -1,0 +1,14 @@
+# Local handoff and founder notes
+CODEX_HANDOFF.md
+.private/
+/design/logo-studies/
+# Generated previews and local tools
+Rattle-Playground.html
+.DS_Store
+node_modules/
+coverage/
+.wrangler/
+.cloudflare/
+.env*
+.dev.vars*
+*.log

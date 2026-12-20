@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "average-exact",
+  "status": "failed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 3,
+    "failed": 65533,
+    "skipped": 0,
+    "unsafe": 0,
+    "wrong": 65533
+  },
+  "firstFailure": {
+    "args": [
+      2,
+      0
+    ],
+    "kind": "post",
+    "result": 0,
+    "expected": 1
+  },
+  "sample": {
+    "args": [
+      10,
+      20
+    ],
+    "kind": "post",
+    "result": 0,
+    "expected": 15
+  },
+  "goal": {
+    "rule": "Return the average rounded down.",
+    "counts": {
+      "match": 3,
+      "mismatch": 0,
+      "excluded": 0,
+      "failure": 65533
+    },
+    "sample": {
+      "state": "failure",
+      "goal": 15,
+      "result": 0
+    }
+  },
+  "title": "Average with an exact promise",
+  "description": "Keep returning zero. Now the answer must equal the average rounded down.",
+  "url": "https://tryrattle.org/api/v1/examples/average-exact.json",
+  "citation": "https://tryrattle.org/experiments/average/#average-exact",
+  "source": "#[total]\npub fn average(a: u8, b: u8) -> u8\n    ensures { result ≡ (a + b) / 2 }\n{\n    0\n}",
+  "parameters": [
+    "a",
+    "b"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

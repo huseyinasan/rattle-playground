@@ -1,0 +1,2324 @@
+{
+  "version": 1,
+  "scope": "conceptual-javascript",
+  "formalProof": false,
+  "limits": "This is a conceptual JavaScript model. The Try Rattle interpreter does not support lists. These finite checks produce no formal proof.",
+  "domain": "All lists of length 0 through 3 made from 0, 1 and 2. Repeats are allowed.",
+  "goal": "Order from low to high and keep every copy of each input value.",
+  "citation": "https://tryrattle.org/experiments/sort/#findings",
+  "checks": "function ordered(output) {\n    return output.every((n,i)=>i===0 || output[i-1]<=n)\n  }\n\nfunction count(list,n) {\n    return list.filter(value=>value===n).length\n  }\n\nfunction sameCopies(input,output) {\n    return input.length===output.length &&\n      input.every(n=>count(input,n)===count(output,n))\n  }",
+  "variants": [
+    {
+      "id": "sort-empty",
+      "title": "Return an empty list",
+      "source": "function discard() {\n    return []\n  }",
+      "sample": {
+        "input": [
+          2,
+          1,
+          1
+        ],
+        "output": [],
+        "expected": [
+          1,
+          1,
+          2
+        ],
+        "ordered": true,
+        "sameLength": false,
+        "sameCopies": false,
+        "matches": false
+      },
+      "counts": {
+        "total": 40,
+        "order": 40,
+        "orderAndLength": 1,
+        "orderAndCopies": 1,
+        "correct": 1
+      },
+      "cases": [
+        {
+          "input": [],
+          "output": [],
+          "expected": [],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [],
+          "expected": [
+            0
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            0
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": [],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            0,
+            2
+          ],
+          "output": [],
+          "expected": [
+            0,
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            1
+          ],
+          "output": [],
+          "expected": [
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": [],
+          "expected": [
+            0,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            1,
+            2
+          ],
+          "output": [],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            2
+          ],
+          "output": [],
+          "expected": [
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            2,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            2,
+            1
+          ],
+          "output": [],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            2,
+            2
+          ],
+          "output": [],
+          "expected": [
+            0,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [],
+          "expected": [
+            1
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": [],
+          "expected": [
+            0,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            0,
+            2
+          ],
+          "output": [],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "output": [],
+          "expected": [
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": [],
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            1,
+            2
+          ],
+          "output": [],
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            2
+          ],
+          "output": [],
+          "expected": [
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            2,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            2,
+            1
+          ],
+          "output": [],
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            2,
+            2
+          ],
+          "output": [],
+          "expected": [
+            1,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2
+          ],
+          "output": [],
+          "expected": [
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            0,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            0,
+            2
+          ],
+          "output": [],
+          "expected": [
+            0,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            1
+          ],
+          "output": [],
+          "expected": [
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            1,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            1,
+            1
+          ],
+          "output": [],
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [],
+          "expected": [
+            1,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            2
+          ],
+          "output": [],
+          "expected": [
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            2,
+            0
+          ],
+          "output": [],
+          "expected": [
+            0,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            2,
+            1
+          ],
+          "output": [],
+          "expected": [
+            1,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            2,
+            2
+          ],
+          "output": [],
+          "expected": [
+            2,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": false,
+          "sameCopies": false,
+          "matches": false
+        }
+      ],
+      "citation": "https://tryrattle.org/experiments/sort/#sort-empty"
+    },
+    {
+      "id": "sort-overwrite",
+      "title": "Copy the highest price over its neighbor",
+      "source": "function overwrite(input) {\n    const out = [...input].sort((a,b)=>a-b)\n    if (out.length>1) out[out.length-2] = out[out.length-1]\n    return out\n  }",
+      "sample": {
+        "input": [
+          2,
+          1,
+          1
+        ],
+        "output": [
+          1,
+          2,
+          2
+        ],
+        "expected": [
+          1,
+          1,
+          2
+        ],
+        "ordered": true,
+        "sameLength": true,
+        "sameCopies": false,
+        "matches": false
+      },
+      "counts": {
+        "total": 40,
+        "order": 40,
+        "orderAndLength": 40,
+        "orderAndCopies": 19,
+        "correct": 19
+      },
+      "cases": [
+        {
+          "input": [],
+          "output": [],
+          "expected": [],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ],
+          "expected": [
+            0
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            0
+          ],
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ],
+          "expected": [
+            0,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            1,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            2
+          ],
+          "output": [
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            2,
+            1
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            0,
+            2,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            0
+          ],
+          "output": [
+            1,
+            1
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ],
+          "expected": [
+            0,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ],
+          "expected": [
+            0,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            2
+          ],
+          "output": [
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            1,
+            2,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2
+          ],
+          "output": [
+            2
+          ],
+          "expected": [
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            0
+          ],
+          "output": [
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            1
+          ],
+          "output": [
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": false,
+          "matches": false
+        },
+        {
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2
+          ],
+          "expected": [
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2,
+            2
+          ],
+          "expected": [
+            2,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        }
+      ],
+      "citation": "https://tryrattle.org/experiments/sort/#sort-overwrite"
+    },
+    {
+      "id": "sort-preserve",
+      "title": "Reorder the original prices",
+      "source": "function sortPrices(input) {\n    return [...input].sort((a,b)=>a-b)\n  }",
+      "sample": {
+        "input": [
+          2,
+          1,
+          1
+        ],
+        "output": [
+          1,
+          1,
+          2
+        ],
+        "expected": [
+          1,
+          1,
+          2
+        ],
+        "ordered": true,
+        "sameLength": true,
+        "sameCopies": true,
+        "matches": true
+      },
+      "counts": {
+        "total": 40,
+        "order": 40,
+        "orderAndLength": 40,
+        "orderAndCopies": 40,
+        "correct": 40
+      },
+      "cases": [
+        {
+          "input": [],
+          "output": [],
+          "expected": [],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ],
+          "expected": [
+            0
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            0
+          ],
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ],
+          "expected": [
+            0,
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            1,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ],
+          "expected": [
+            0,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            1,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2
+          ],
+          "expected": [
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ],
+          "expected": [
+            0,
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            2,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            0,
+            2,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ],
+          "expected": [
+            0,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            1
+          ],
+          "expected": [
+            0,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ],
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ],
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            1,
+            2,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2
+          ],
+          "output": [
+            2
+          ],
+          "expected": [
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2
+          ],
+          "expected": [
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0,
+            2
+          ],
+          "expected": [
+            0,
+            0,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            0,
+            1
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            0,
+            2
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            1,
+            0
+          ],
+          "output": [
+            0,
+            1,
+            2
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            1,
+            1
+          ],
+          "output": [
+            1,
+            1,
+            2
+          ],
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            1,
+            2
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2
+          ],
+          "expected": [
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            2,
+            0
+          ],
+          "output": [
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            0,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            2,
+            1
+          ],
+          "output": [
+            1,
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        },
+        {
+          "input": [
+            2,
+            2,
+            2
+          ],
+          "output": [
+            2,
+            2,
+            2
+          ],
+          "expected": [
+            2,
+            2,
+            2
+          ],
+          "ordered": true,
+          "sameLength": true,
+          "sameCopies": true,
+          "matches": true
+        }
+      ],
+      "citation": "https://tryrattle.org/experiments/sort/#sort-preserve"
+    }
+  ]
+}

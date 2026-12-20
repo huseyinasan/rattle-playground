@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "distance",
+  "status": "passed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 65536,
+    "failed": 0,
+    "skipped": 0,
+    "unsafe": 0,
+    "wrong": 0
+  },
+  "firstFailure": null,
+  "sample": {
+    "args": [
+      90,
+      28
+    ],
+    "kind": "ok",
+    "result": 62
+  },
+  "title": "Absolute difference",
+  "description": "Compute the gap between two bytes in either order.",
+  "url": "https://tryrattle.org/api/v1/examples/distance.json",
+  "citation": "https://tryrattle.org/playground/#example-distance",
+  "source": "#[total]\npub fn distance(a: u8, b: u8) -> u8\n    ensures {\n        (a + result ≡ b) ⊎ (b + result ≡ a)\n    }\n{\n    if a < b {\n        b - a\n    } else {\n        a - b\n    }\n}",
+  "parameters": [
+    "a",
+    "b"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

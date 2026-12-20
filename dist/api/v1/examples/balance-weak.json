@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "balance-weak",
+  "status": "passed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 65536,
+    "failed": 0,
+    "skipped": 0,
+    "unsafe": 0,
+    "wrong": 0
+  },
+  "firstFailure": null,
+  "sample": {
+    "args": [
+      5,
+      8
+    ],
+    "kind": "ok",
+    "result": 0
+  },
+  "goal": {
+    "rule": "Deduct the price on approval. Leave the entire balance unchanged on a decline.",
+    "counts": {
+      "match": 33151,
+      "mismatch": 32385,
+      "excluded": 0,
+      "failure": 0
+    },
+    "sample": {
+      "state": "mismatch",
+      "goal": 5,
+      "result": 0
+    }
+  },
+  "title": "Include declines with a subtraction rule",
+  "description": "The code returns zero on a decline. Subtraction in this contract stops at zero, so the check accepts it.",
+  "url": "https://tryrattle.org/api/v1/examples/balance-weak.json",
+  "citation": "https://tryrattle.org/experiments/balance/#balance-weak",
+  "source": "#[total]\npub fn spend(balance: u8, price: u8) -> u8\n    ensures { result ≡ balance - price }\n{\n    if price <= balance {\n        balance - price\n    } else {\n        0\n    }\n}",
+  "parameters": [
+    "balance",
+    "price"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

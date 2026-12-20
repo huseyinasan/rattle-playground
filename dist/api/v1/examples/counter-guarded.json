@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "counter-guarded",
+  "status": "passed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 256,
+    "passed": 255,
+    "failed": 0,
+    "skipped": 1,
+    "unsafe": 0,
+    "wrong": 0
+  },
+  "firstFailure": null,
+  "sample": {
+    "args": [
+      255
+    ],
+    "kind": "skip"
+  },
+  "goal": {
+    "rule": "Count one more ticket, including when the starting count is 255.",
+    "counts": {
+      "match": 255,
+      "mismatch": 0,
+      "excluded": 1,
+      "failure": 0
+    },
+    "sample": {
+      "state": "excluded",
+      "goal": 256
+    }
+  },
+  "title": "Require a starting count below 255",
+  "description": "Keep the calculation and its promise. Only the permitted starting counts change.",
+  "url": "https://tryrattle.org/api/v1/examples/counter-guarded.json",
+  "citation": "https://tryrattle.org/experiments/counter/#counter-guarded",
+  "source": "#[total]\npub fn next(n: u8) -> u8\n    requires { n < 255 }\n    ensures { result ≡ n + 1 }\n{\n    n + 1\n}",
+  "parameters": [
+    "n"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

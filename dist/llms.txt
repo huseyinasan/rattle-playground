@@ -1,0 +1,37 @@
+# Try Rattle
+
+> An independent English playground for learning Rattle contracts, reviewing program behavior and finding counterexamples.
+
+Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs. A skipped input lies outside the contract. A result can satisfy the contract and still miss the goal. Cite the original HTML page or section linked in each record.
+
+## Pages
+
+- [Try Rattle | Interactive Rattle Playground](https://tryrattle.org/index.md): You pay $100 for a $70 purchase and get nothing back. Compare three AI fixes in a Rattle playground and find the missing $30.
+- [Can a broken average pass every check?](https://tryrattle.org/experiments/average/index.md): Test a Rattle function that always returns zero. Tighten its promise, catch a byte overflow and calculate the average rounded down.
+- [What happens after ticket 255?](https://tryrattle.org/experiments/counter/index.md): Watch a one-byte ticket counter overflow at 255. Add a Rattle precondition and see why skipping one input makes the error disappear.
+- [Your card was declined. Now what?](https://tryrattle.org/experiments/balance/index.md): Test a declined gift card purchase in Rattle. Compare a skipped payment with a passing check that erases the balance and a rule that protects it.
+- [Can an empty list pass a sorting check?](https://tryrattle.org/experiments/sort/index.md): Sort three prices and see why order and length can both pass after a price is lost. Check all 40 lists in a conceptual JavaScript model.
+- [Rattle Playground | Run and check examples](https://tryrattle.org/playground/index.md): Edit a small Rattle function in your browser. Explore seven examples, check all byte inputs and find counterexamples without installing a compiler.
+- [What is Rattle?](https://tryrattle.org/learn/what-is-rattle/index.md): Learn how Anthropic’s Rattle programming language connects a function to its promise. Swap two numbers to see how a single test can miss a bug.
+- [Rattle vs Rust](https://tryrattle.org/learn/rattle-vs-rust/index.md): Compare Rust and Anthropic’s Rattle. Learn what the 10× debug build target means and see how changing one rule exposes a bug in AI-written code.
+- [How do requires and ensures work in Rattle?](https://tryrattle.org/learn/contracts/index.md): Read a Rattle contract for a purchase. See which prices are allowed, how to check the remaining balance and what happens when the price is too high.
+- [How do you print Hello, world! in Rattle?](https://tryrattle.org/learn/hello-world/index.md): Run a small Rattle Hello World program in the browser, change the greeting and see why printing uses the unconfined attribute.
+- [Try Rattle for agents | Examples and data](https://tryrattle.org/agents/index.md): Find Rattle examples in Markdown and JSON. Reproduce finite checks locally, compare contract results with the goal and cite a specific example.
+- [About Try Rattle](https://tryrattle.org/about/index.md): Contact Try Rattle, learn what the browser checks and see how the playground handles saved edits, shared links and open-source licenses.
+
+## Published examples
+
+- [Example catalog](https://tryrattle.org/api/v1/index.json): 24 examples with public IDs and citation URLs.
+- [Same register, exact contract](https://tryrattle.org/api/v1/examples/checkout-exact.json): Compare this with change-b. Both return zero. Only the promised amount changes.
+- [Missing change](https://tryrattle.org/api/v1/examples/change-b.json): A cashier can pass every check and still owe you $30.
+- [A weak contract](https://tryrattle.org/api/v1/examples/score-b.json): Compare the written promise with the independent high-score rule.
+- [A declined purchase](https://tryrattle.org/api/v1/examples/balance-exact.json): See why a failed purchase must leave the card balance unchanged.
+- [A skipped ticket count](https://tryrattle.org/api/v1/examples/counter-guarded.json): Inspect the excluded input at 255.
+- [A broken average](https://tryrattle.org/api/v1/examples/average-weak.json): Compare an upper bound with the rounded-down average.
+- [Sorting model](https://tryrattle.org/api/v1/models/sort.json): A separate conceptual JavaScript model for all 40 lists, outside the Rattle subset.
+- [OpenAPI description](https://tryrattle.org/openapi.json): Three read-only operations. The server accepts no source code.
+
+## Optional
+
+- [Official Rattle guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md): Language reference from Anthropic.
+- [Upstream threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md): Assumptions and limitations.

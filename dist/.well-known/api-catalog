@@ -1,0 +1,28 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://tryrattle.org/.well-known/api-catalog",
+      "item": [
+        {
+          "href": "https://tryrattle.org/api/v1/index.json",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://tryrattle.org/api/v1/index.json",
+      "service-desc": [
+        {
+          "href": "https://tryrattle.org/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://tryrattle.org/agents/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

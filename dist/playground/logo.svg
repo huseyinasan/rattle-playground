@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="light" width="128" height="128" viewBox="0 0 96 96" role="img" aria-labelledby="name detail">
+  <title id="name">Try Rattle · The trail</title>
+  <desc id="detail">Follow the snake from the inside out. Its path doubles back to draw an R before it ends in a striped tail.</desc>
+  <style>
+    /* Follow the system unless the playground selects #light or #dark. */
+    @media (prefers-color-scheme:dark) {
+      :root:not(:target) { --clay:#f3a484; --ink:#f8f7f2 }
+    }
+    #dark:target { --clay:#f3a484; --ink:#f8f7f2 }
+    .line-clay { stroke:var(--clay,#b34b2a) }
+    .clay { fill:var(--clay,#b34b2a) }
+    .ink { fill:var(--ink,#242420) }
+  </style>
+  <g id="dark">
+    <path fill="none" class="line-clay" stroke="#b34b2a" stroke-width="11" stroke-linejoin="round" d="M46 33H36a8 8 0 0 0-8 8v32a8 8 0 0 1-16 0V26c0-10 6-15 15-15h27a22 22 0 0 1 0 44H43l19 17"/>
+    <path class="clay" fill="#b34b2a" fill-rule="evenodd" d="M40 27.5l9-3.5h6l9 6v6l-9 6h-6l-9-3.5ZM52 32a2.7 2.7 0 1 0 5.4 0 2.7 2.7 0 1 0-5.4 0Z"/>
+    <g class="ink" fill="#242420" transform="translate(65 75) rotate(42)"><rect width="6" height="15" y="-7.5" rx="2"/><rect width="5.5" height="13" x="9" y="-6.5" rx="2"/><path d="M18-4.5q12 .5 4 8l-4 1Z"/></g>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "spend",
+  "status": "passed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 32896,
+    "failed": 0,
+    "skipped": 32640,
+    "unsafe": 0,
+    "wrong": 0
+  },
+  "firstFailure": null,
+  "sample": {
+    "args": [
+      100,
+      30
+    ],
+    "kind": "ok",
+    "result": 70
+  },
+  "title": "Spend a balance",
+  "description": "Subtract a price only when it does not exceed the balance.",
+  "url": "https://tryrattle.org/api/v1/examples/spend.json",
+  "citation": "https://tryrattle.org/playground/#example-spend",
+  "source": "#[total]\npub fn spend(balance: u8, price: u8) -> u8\n    requires { price ≤ balance }\n    ensures { result + price ≡ balance }\n{\n    balance - price\n}",
+  "parameters": [
+    "balance",
+    "price"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

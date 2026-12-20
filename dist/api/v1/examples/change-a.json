@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "change-a",
+  "status": "passed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 256,
+    "failed": 0,
+    "skipped": 65280,
+    "unsafe": 0,
+    "wrong": 0
+  },
+  "firstFailure": null,
+  "sample": {
+    "args": [
+      100,
+      70
+    ],
+    "kind": "skip"
+  },
+  "goal": {
+    "rule": "Return the excess payment, or zero if there is no excess.",
+    "counts": {
+      "match": 256,
+      "mismatch": 0,
+      "excluded": 65280,
+      "failure": 0
+    },
+    "sample": {
+      "state": "excluded",
+      "goal": 30
+    }
+  },
+  "title": "Change fix A · Only check exact payments",
+  "description": "When you pay the exact price, zero is right. Every payment above the price is outside this check.",
+  "url": "https://tryrattle.org/api/v1/examples/change-a.json",
+  "citation": "https://tryrattle.org/#change-a",
+  "source": "#[total]\npub fn change(paid: u8, price: u8) -> u8\n    requires { paid ≡ price }\n    ensures { result ≡ paid - price }\n{\n    0\n}",
+  "parameters": [
+    "paid",
+    "price"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

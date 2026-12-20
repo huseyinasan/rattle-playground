@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "average-naive",
+  "status": "failed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 32896,
+    "failed": 32640,
+    "skipped": 0,
+    "unsafe": 32640,
+    "wrong": 0
+  },
+  "firstFailure": {
+    "args": [
+      255,
+      1
+    ],
+    "kind": "range"
+  },
+  "sample": {
+    "args": [
+      255,
+      255
+    ],
+    "kind": "range"
+  },
+  "goal": {
+    "rule": "Return the average rounded down.",
+    "counts": {
+      "match": 32896,
+      "mismatch": 0,
+      "excluded": 0,
+      "failure": 32640
+    },
+    "sample": {
+      "state": "failure",
+      "goal": 255
+    }
+  },
+  "title": "Average by adding first",
+  "description": "Add the inputs before dividing by two. The sum must fit in one byte.",
+  "url": "https://tryrattle.org/api/v1/examples/average-naive.json",
+  "citation": "https://tryrattle.org/experiments/average/#average-naive",
+  "source": "#[total]\npub fn average(a: u8, b: u8) -> u8\n    ensures { result ≡ (a + b) / 2 }\n{\n    (a + b) / 2\n}",
+  "parameters": [
+    "a",
+    "b"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

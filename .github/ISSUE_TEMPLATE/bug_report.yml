@@ -1,0 +1,33 @@
+name: Bug report
+description: Show a result, message or interaction that surprised you.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A short example is enough. Remove private code and personal details from links and screenshots.
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Include the example name or a short snippet, your inputs and what you clicked.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened instead?
+      description: Include any error message or counts of passed, failed and skipped inputs.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, version and operating system
+      description: Mention whether you opened a file or used a local server.

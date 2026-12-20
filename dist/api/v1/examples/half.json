@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "half",
+  "status": "passed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 256,
+    "passed": 128,
+    "failed": 0,
+    "skipped": 128,
+    "unsafe": 0,
+    "wrong": 0
+  },
+  "firstFailure": null,
+  "sample": {
+    "args": [
+      86
+    ],
+    "kind": "ok",
+    "result": 43
+  },
+  "title": "Halve an even number",
+  "description": "Halve an even byte. Odd values fall outside the contract.",
+  "url": "https://tryrattle.org/api/v1/examples/half.json",
+  "citation": "https://tryrattle.org/playground/#example-half",
+  "source": "#[total]\npub fn half(even: u8) -> u8\n    requires { even % 2 ≡ 0 }\n    ensures { result + result ≡ even }\n{\n    even / 2\n}",
+  "parameters": [
+    "even"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

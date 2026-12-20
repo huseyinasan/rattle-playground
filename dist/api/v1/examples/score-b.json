@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "score-b",
+  "status": "passed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 65536,
+    "failed": 0,
+    "skipped": 0,
+    "unsafe": 0,
+    "wrong": 0
+  },
+  "firstFailure": null,
+  "sample": {
+    "args": [
+      42,
+      180
+    ],
+    "kind": "ok",
+    "result": 42
+  },
+  "goal": {
+    "rule": "Keep the higher score.",
+    "counts": {
+      "match": 32896,
+      "mismatch": 32640,
+      "excluded": 0,
+      "failure": 0
+    },
+    "sample": {
+      "state": "mismatch",
+      "goal": 180,
+      "result": 42
+    }
+  },
+  "title": "High score fix B · Change the promise",
+  "description": "The program only promises never to lower the record. It ignores every new high score.",
+  "url": "https://tryrattle.org/api/v1/examples/score-b.json",
+  "citation": "https://tryrattle.org/#score-b",
+  "source": "#[total]\npub fn best(a: u8, b: u8) -> u8\n    ensures { a ≤ result }\n{\n    a\n}",
+  "parameters": [
+    "a",
+    "b"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

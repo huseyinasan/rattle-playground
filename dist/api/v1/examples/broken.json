@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "scope": "finite-rattle-subset",
+  "formalProof": false,
+  "exampleId": "broken",
+  "status": "failed",
+  "hasPostcondition": true,
+  "counts": {
+    "total": 65536,
+    "passed": 32896,
+    "failed": 32640,
+    "skipped": 0,
+    "unsafe": 0,
+    "wrong": 32640
+  },
+  "firstFailure": {
+    "args": [
+      0,
+      1
+    ],
+    "kind": "post",
+    "result": 0,
+    "expected": 1
+  },
+  "sample": {
+    "args": [
+      14,
+      170
+    ],
+    "kind": "post",
+    "result": 14,
+    "expected": 170
+  },
+  "title": "Broken maximum",
+  "description": "See a counterexample when both branches return the first value.",
+  "url": "https://tryrattle.org/api/v1/examples/broken.json",
+  "citation": "https://tryrattle.org/playground/#example-broken",
+  "source": "#[total]\npub fn max(x: u8, y: u8) -> u8\n    ensures { result ≡ max x y }\n{\n    if x < y {\n        x\n    } else {\n        x\n    }\n}",
+  "parameters": [
+    "x",
+    "y"
+  ],
+  "limits": "Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.",
+  "languageGuide": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+}

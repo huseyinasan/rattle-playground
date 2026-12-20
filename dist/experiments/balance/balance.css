@@ -1,0 +1,16 @@
+.decisions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#contrast{min-height:48px;color:var(--accent);border-color:var(--accent);font-size:16px}
+#contrast:hover{color:var(--paper);background:var(--accent)}
+#predict button{font:500 19px var(--mono)}
+.presets{flex-wrap:wrap}
+@media(max-width:600px){
+  .decisions{width:100%;gap:9px}
+  #contrast{width:100%;font-size:15px}
+  .response #advance{padding:10px 12px;text-align:center}
+  .presets button{font-size:13px;flex:1}
+}
+#next{color:var(--accent)}
+.paging{flex-wrap:wrap}
+@media(max-width:400px){
+  #next{width:100%;order:1}
+}

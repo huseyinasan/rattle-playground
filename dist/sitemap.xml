@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tryrattle.org/</loc></url>
+  <url><loc>https://tryrattle.org/experiments/average/</loc></url>
+  <url><loc>https://tryrattle.org/experiments/counter/</loc></url>
+  <url><loc>https://tryrattle.org/experiments/balance/</loc></url>
+  <url><loc>https://tryrattle.org/experiments/sort/</loc></url>
+  <url><loc>https://tryrattle.org/playground/</loc></url>
+  <url><loc>https://tryrattle.org/learn/what-is-rattle/</loc></url>
+  <url><loc>https://tryrattle.org/learn/rattle-vs-rust/</loc></url>
+  <url><loc>https://tryrattle.org/learn/contracts/</loc></url>
+  <url><loc>https://tryrattle.org/learn/hello-world/</loc></url>
+  <url><loc>https://tryrattle.org/agents/</loc></url>
+  <url><loc>https://tryrattle.org/about/</loc></url>
+</urlset>
