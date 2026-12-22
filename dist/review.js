@@ -49,7 +49,7 @@ function report() {
   const {counts} = review
   get('rule').textContent = candidate.requires + ' ' + candidate.ensures
   get('source').textContent = candidate.code
-  get('edit').href = editorLink('./',candidate,[paid,price])
+  get('edit').href = editorLink('../../',candidate,[paid,price])
   get('actual').textContent = kind === 'skip' ? 'Skipped · No result' : 'Returned $'+result
   get('due').textContent = 'Change due $' + due
   get('reading').textContent = kind === 'skip' ? 'Outside the rule. No check ran.'

@@ -6,7 +6,9 @@ Try Rattle uses an independent, finite browser interpreter. It does not run the 
 
 ## Pages
 
-- [Try Rattle | Interactive Rattle Playground](https://tryrattle.org/index.md): You pay $100 for a $70 purchase and get nothing back. Compare three AI fixes in a Rattle playground and find the missing $30.
+- [Try Rattle | Interactive Rattle Playground](https://tryrattle.org/index.md): Learn Rattle with five interactive experiments. Test the rules behind AI-written code, compare Rattle with Rust and try the playground in your browser.
+- [Learn Rattle](https://tryrattle.org/learn/index.md): Start with a simple Rattle example, explore contracts and follow five guided experiments. Learn to review an AI proposal without any installation.
+- [Where’s my $30 in change? | Rattle checkout experiment](https://tryrattle.org/experiments/checkout/index.md): You pay $100 for a $70 purchase and get nothing back. Compare three AI fixes in a Rattle playground and find the missing $30.
 - [Can a broken average pass every check?](https://tryrattle.org/experiments/average/index.md): Test a Rattle function that always returns zero. Tighten its promise, catch a byte overflow and calculate the average rounded down.
 - [What happens after ticket 255?](https://tryrattle.org/experiments/counter/index.md): Watch a one-byte ticket counter overflow at 255. Add a Rattle precondition and see why skipping one input makes the error disappear.
 - [Your card was declined. Now what?](https://tryrattle.org/experiments/balance/index.md): Test a declined gift card purchase in Rattle. Compare a skipped payment with a passing check that erases the balance and a rule that protects it.

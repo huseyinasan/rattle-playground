@@ -35,7 +35,7 @@ test('the first receipt changes only the question before asking for a fix',()=>{
     assert.equal(strict.kind,expected ? 'post' : 'ok')
     if (expected) assert.equal(strict.expected,expected)
   }
-  const page = require('node:fs').readFileSync(require.resolve('../dist/index.html'),'utf8')
+  const page = require('node:fs').readFileSync(require.resolve('../dist/experiments/checkout/index.html'),'utf8')
   const first = page.split('id="fixes"')[0]
   assert.match(first,/Did I get my \$30 back/)
   assert.match(first,/Did I give back \$100 or less/)
@@ -92,7 +92,7 @@ test('every checkout diagram distinguishes excluded, underpaid and incorrect amo
 })
 
 test('both experiments expose the same accessible guide and a script-free path',()=>{
-  for(const file of ['index.html','experiments/average/index.html']) {
+  for(const file of ['experiments/checkout/index.html','experiments/average/index.html']) {
     const html = require('node:fs').readFileSync(require.resolve('../dist/'+file),'utf8')
     for (const id of ['title','progress','scene','play','seek','predict','transfer','previous','restart','inspect','notes']) {
       assert.equal(html.split('id="'+id+'"').length,2,id)

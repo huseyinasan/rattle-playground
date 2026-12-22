@@ -7,6 +7,8 @@ const {render} = require('./build.cjs')
 const root = path.resolve(__dirname,'..')
 const sha = data => createHash('sha256').update(data).digest('hex')
 const authored = [
+  'site.css','experiments/illustrations.svg','fonts/LICENSE.txt',
+  ...['AlfaSlabOne-Regular','FiraSans-Regular','FiraSans-SemiBold','FiraSans-ExtraBold'].map(f=>'fonts/'+f+'.latin.woff2'),
   '404.html','change.js','compare.js','local-links.js','review.css','review.js','scores.js',
   'experiments/guide.js','experiments/guide.css',
   'experiments/checkout/art.js','experiments/checkout/checkout.css','experiments/checkout/steps.js',
@@ -35,11 +37,18 @@ function filesIn(dir,prefix='') {
 function inspect(name,data) {
   if (!data.length) throw Error('Empty file: '+name)
   const text = data.toString()
-  if (/CODEX_HANDOFF|\.private\/|\/Users\/|127\.0\.0\.1|localhost|BEGIN [A-Z ]*PRIVATE KEY/.test(text)) {
+  const credential = /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})\b|\b(?:CLOUDFLARE_API_TOKEN|CLOUDFLARE_API_KEY|GITHUB_TOKEN|GH_TOKEN)\b["']?\s*[:=]\s*["']?[A-Za-z0-9_-]{20,}/
+  if (/CODEX_HANDOFF|\.private\/|\/Users\/|127\.0\.0\.1|localhost|BEGIN [A-Z ]*PRIVATE KEY/.test(text) || credential.test(text)) {
     throw Error('Private or local reference in '+name)
   }
   if (name.endsWith('.html') && /<(?:script|iframe|img|link\s+rel="stylesheet")\b[^>]*(?:src|href)=["'](?:https?:)?\/\//i.test(text)) {
     throw Error('External page dependency in '+name)
+  }
+  if (name.endsWith('.css') && /@import\b|url\(\s*["']?(?:https?:)?\/\//i.test(text)) {
+    throw Error('External stylesheet dependency or import in '+name)
+  }
+  if (name.endsWith('.html') && /<[^>]+\son[a-z]+\s*=/i.test(text)) {
+    throw Error('Inline event handler in '+name)
   }
 }
 function manifest(dir,generated) {

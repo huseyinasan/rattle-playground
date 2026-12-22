@@ -33,7 +33,7 @@
 <body>
 <noscript><p class="shell">Enable JavaScript to edit and run code, or read the examples below.</p></noscript>
 <header><div class="shell top">
-  <h1 class="brand-title"><a class="brand" href="../" aria-label="Back to the change experiment"><img src="./logo.svg#light" width="35" height="35" alt=""><img src="./logo.svg#dark" width="35" height="35" alt="">Rattle<span>Playground</span></a></h1>
+  <h1 class="brand-title"><a class="brand" href="../" aria-label="Try Rattle home"><img src="./logo.svg#light" width="35" height="35" alt=""><img src="./logo.svg#dark" width="35" height="35" alt="">Rattle<span>Playground</span></a></h1>
   <nav>
     <button id="guide" data-title="guide"><i data-i="book"></i><span data-t="guide">Guide</span></button>
     <a data-title="repo" href="https://github.com/anthropics/rattle" target="_blank" rel="noopener noreferrer"><i data-i="github"></i><span>Rattle source</span></a>
@@ -84,7 +84,7 @@
   <!-- discovery:content -->
 <section class="examples-guide" id="examples-guide"><h2>How the Rattle playground works</h2>
 <p>Run one small Rattle function with one or two byte inputs. The interpreter enumerates 256 values or 65,536 pairs. It skips inputs outside the precondition and checks each eligible calculation against the postcondition. Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.</p>
-<div class="links"><a href="../experiments/average/">Average experiment</a><a href="../experiments/counter/">Ticket counter</a><a href="../experiments/balance/">Gift card</a><a href="../experiments/sort/">Sorting model</a><a href="../learn/what-is-rattle/">What is Rattle?</a><a href="../learn/rattle-vs-rust/">Rattle vs Rust</a><a href="../learn/contracts/">Contracts</a><a href="../learn/hello-world/">Hello world</a><a href="../agents/">For agents</a><a href="./index.md">Markdown</a><a href="../about/">About, privacy &amp; licenses</a><a href="https://github.com/huseyinasan/rattle-playground">Try Rattle on GitHub</a><a href="mailto:hello@tryrattle.org">hello@tryrattle.org</a></div>
+<div class="links"><a href="../learn/">Learn Rattle</a><a href="../experiments/checkout/">Checkout experiment</a><a href="../experiments/average/">Average experiment</a><a href="../experiments/counter/">Ticket counter</a><a href="../experiments/balance/">Gift card</a><a href="../experiments/sort/">Sorting model</a><a href="../learn/what-is-rattle/">What is Rattle?</a><a href="../learn/rattle-vs-rust/">Rattle vs Rust</a><a href="../learn/contracts/">Contracts</a><a href="../learn/hello-world/">Hello world</a><a href="../agents/">For agents</a><a href="./index.md">Markdown</a><a href="../about/">About, privacy &amp; licenses</a><a href="https://github.com/huseyinasan/rattle-playground">Try Rattle on GitHub</a><a href="mailto:hello@tryrattle.org">hello@tryrattle.org</a></div>
 <h2>Seven examples to try</h2>
 <section id="example-max"><h3>Maximum of two numbers</h3><p>Choose the larger of two bytes. Equal values are allowed. 65,536 of 65,536 input combinations pass the contract, 0 are excluded and 0 fail. For (42, 180), the function returns 180.</p>
 <details><summary>Read the original code</summary><pre><code>#[total]

@@ -99,7 +99,7 @@ Rattle is a research preview. In a verified build the required proofs must check
 
 Suppose the agent makes the register return $30 every time. It passes that first receipt. Now change the price to $60. You paid $100, so you should get $40. The fixed amount leaves you $10 short. The exact rule catches the mistake on the second receipt too.
 
-[Try the checkout experiment](https://tryrattle.org/) · [Read about requires and ensures](https://tryrattle.org/learn/contracts/)
+[Try the checkout experiment](https://tryrattle.org/experiments/checkout/) · [Read about requires and ensures](https://tryrattle.org/learn/contracts/)
 
 Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.
 

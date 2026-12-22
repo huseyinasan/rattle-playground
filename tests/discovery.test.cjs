@@ -48,14 +48,17 @@ test('public pages expose unique titles, summaries, canonical URLs and static ev
   assert.match(html('/learn/contracts/'),/32,640 are excluded/)
   assert.match(html('/playground/'),/The first failure occurs at \(128\)/)
 })
-test('the founding question is readable before checkout in HTML and Markdown',()=>{
+test('the home page states the purpose, preserves the founding question and links to the checkout',()=>{
   const page=html('/')
   const question='If AI can write code and prove it correct, who checks that it’s proving the right thing?'
   const line=page.match(/<p id="why">(.+?)<\/p>/)[1].replace(/<\/?em>/g,'')
   assert.equal(line,question)
-  assert.ok(page.indexOf('id="why"') < page.indexOf('<main'))
+  assert.match(page,/<h1>Try Rattle<\/h1>/)
+  assert.match(page,/<a class="go" href="\.\/experiments\/checkout\/">Get Started<\/a>/)
+  assert.match(page,/<nav aria-label="Main">.*href="\.\/learn\/".*href="\.\/playground\/"/)
+  assert.ok(page.indexOf('<h1>Try Rattle') < page.indexOf('id="experiments"'))
   assert.ok(read('index.md').includes(question))
-  assert.match(page,/<h1 id="title"[^>]*>Where’s my \$30 in change\?<\/h1>/)
+  assert.match(html('/experiments/checkout/'),/<h1 id="title"[^>]*>Where’s my \$30 in change\?<\/h1>/)
 })
 
 test('every header and tab use the shared SVG, including the playground with its own theme',async()=>{
@@ -72,7 +75,7 @@ test('every header and tab use the shared SVG, including the playground with its
     const brand=page.match(/class="brand"[^>]*>((?:<img [^>]*>)+)/)[1]
     const marks=[...brand.matchAll(/<img src="([^"]+)"[^>]*alt=""/g)].map(m=>new URL(m[1],base+path).href)
     assert.equal(new URL(icon,base+path).href,base+logo,path)
-    const themes=path==='/playground/' ? ['#light','#dark'] : ['']
+    const themes=path==='/playground/' ? ['#light','#dark'] : ['/', '/learn/'].includes(path) ? ['#light'] : ['']
     assert.deepEqual(marks,themes.map(theme=>base+logo+theme),path)
   }
 })
@@ -210,7 +213,7 @@ test('Cloudflare public header rules cover the downloads and alternate formats',
 })
 
 test('the Rust comparison separates a build goal from runtime and links evidence in both formats',()=>{
-  assert.match(html('/'),/<footer[^>]*>\s*<a[^>]+href="\.\/learn\/rattle-vs-rust\/"/)
+  assert.match(html('/'),/<footer[^>]*>[\s\S]*?<a[^>]+href="\.\/learn\/rattle-vs-rust\/"/)
   const route = '/learn/rattle-vs-rust/'
   const page = html(route)
   const md = read(route+'index.md')

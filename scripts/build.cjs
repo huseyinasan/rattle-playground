@@ -5,8 +5,8 @@ const guides = require('./guides.cjs')
 const standalone = require('./standalone.cjs')
 const {origin, source, scope, sortPath, sortData, sortReport, records, discovery, comparisonPath, averagePath, counterPath, balancePath} = require('./discovery.cjs')
 const dist = path.resolve(__dirname,'../dist')
-const contact = 'hello@tryrattle.org'
-const repository = 'https://github.com/huseyinasan/rattle-playground'
+const site = require('./site.cjs')
+const {contact,repository,rel,nav,footer} = site
 const repoLink = `<a href="${repository}">Try Rattle on GitHub</a>`
 const emailLink = `<a href="mailto:${contact}">${contact}</a>`
 const upstream = 'https://github.com/anthropics/rattle'
@@ -15,6 +15,10 @@ const fmt = n => n.toLocaleString('en-US')
 const premise = 'If AI can write code and prove it correct,'
 const question = 'who checks that it’s proving the right thing?'
 const root = {path:'/',title:'Try Rattle | Interactive Rattle Playground',kind:'WebPage',
+  description:'Learn Rattle with five interactive experiments. Test the rules behind AI-written code, compare Rattle with Rust and try the playground in your browser.'}
+const library = {path:'/learn/',title:'Learn Rattle',kind:'CollectionPage',
+  description:'Start with a simple Rattle example, explore contracts and follow five guided experiments. Learn to review an AI proposal without any installation.'}
+const checkout = {path:site.checkoutPath,title:'Where’s my $30 in change? | Rattle checkout experiment',kind:'WebPage',
   description:'You pay $100 for a $70 purchase and get nothing back. Compare three AI fixes in a Rattle playground and find the missing $30.'}
 const average = {path:averagePath,title:'Can a broken average pass every check?',kind:'WebPage',
   description:'Test a Rattle function that always returns zero. Tighten its promise, catch a byte overflow and calculate the average rounded down.'}
@@ -31,8 +35,8 @@ const agents = {path:'/agents/',title:'Try Rattle for agents | Examples and data
 const learn = guides.map(g=>({...g,path:'/learn/'+g.slug+'/',kind:'TechArticle'}))
 const about = {path:'/about/',title:'About Try Rattle',kind:'AboutPage',
   description:'Contact Try Rattle, learn what the browser checks and see how the playground handles saved edits, shared links and open-source licenses.'}
-const pages = [root,average,counter,balance,sorting,editor,...learn,agents,about]
-function rel(p) { return '../'.repeat(p.path.split('/').filter(Boolean).length) || './' }
+const pages = [root,library,checkout,average,counter,balance,sorting,editor,...learn,agents,about]
+
 function head(p) {
   const url = origin + p.path
   const site = {'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'Try Rattle',inLanguage:'en'}
@@ -102,22 +106,10 @@ function htmlCode(p,row) {
 function mdCode(row) {
   return `## ${row.title}\n\n${row.description}\n\n\`\`\`rattle\n${row.source}\n\`\`\`\n\n${snippet(row)}\n\n[Check data](${row.url}) · [Cite this example](${row.citation})`
 }
-function nav(p) {
-  const base=rel(p)
-  return `<header><div class="wrap bar">
-<a class="brand" href="${base}"><img src="${base}playground/logo.svg" alt="" width="34" height="34">Try Rattle</a>
-<nav><a href="${base}#learn">Learn</a><a href="${base}agents/">For agents</a><a class="open" href="${base}playground/">Open playground ↗</a></nav>
-</div></header>`
-}
 function more(p) {
-  return `<section class="reading" id="learn"><h2>${p===root?'Learn Rattle':'Continue exploring'}</h2><ul>
-${p===average?'':`<li><a href="${rel(p)+average.path.slice(1)}">${average.title}</a></li>`}
-${p===counter?'':`<li><a href="${rel(p)+counter.path.slice(1)}">${counter.title}</a></li>`}
-${p===balance?'':`<li><a href="${rel(p)+balance.path.slice(1)}">${balance.title}</a></li>`}
-${p===sorting?'':`<li><a href="${rel(p)+sorting.path.slice(1)}">${sorting.title}</a></li>`}
-${learn.filter(g=>g.path!==p.path).map(g=>`<li><a href="${rel(p)+g.path.slice(1)}">${escape(g.title)}</a></li>`).join('\n')}
-${p===root?'':`<li><a href="${rel(p)}">Where’s my $30 in change?</a></li>`}
-${p===agents?'':`<li><a href="${rel(p)}agents/">Use the examples with an AI agent</a></li>`}
+  const options = [...learn,checkout,average,counter,balance,sorting,agents]
+  return `<section class="reading" id="learn"><h2>Continue exploring</h2><ul>
+${options.filter(g=>g.path!==p.path).map(g=>`<li><a href="${rel(p)+g.path.slice(1)}">${escape(g.title.split(' | ')[0])}</a></li>`).join('\n')}
 </ul></section>`
 }
 function aboutPage(outputs) {
@@ -129,14 +121,14 @@ function aboutPage(outputs) {
     ['privacy','What stays on my device?', 'The playground runs your example in your browser. It saves edits to built-in examples, input values and your chosen theme in local browser storage when available. Edits to an imported example are not saved automatically. Download a .rt copy to keep it. To remove local saves, close the playground and clear site data for Try Rattle in your browser settings.'],
     ['sharing','What does Share include?', 'Copy link puts the code and input values into the part of the link after #. Anyone with that link can read them. Links can remain in browser history and messages. Keep secrets and personal information out of the editor.'],
     ['requests','What leaves my browser?', 'The browser requests public pages and files from the site host. The playground does not submit your code to a server. There is no site analytics script or tracking cookie in this build. External links open other sites. If you use a browser assistant, check what you share with that service.'],
-    ['licenses','What can I reuse?', 'The original project files use the Apache License 2.0. CodeMirror and the other bundled editor libraries have their own notices.']
+    ['licenses','What can I reuse?', 'The original project files use the Apache License 2.0. CodeMirror and the other bundled editor libraries have their own notices. The Rust website inspired this design. Alfa Slab One and Fira Sans are served locally under the SIL Open Font License.']
   ]
-  const links = [['Try the checkout',''],['Apache License 2.0','LICENSE.txt'],['Editor licenses','playground/editor-licenses.txt']]
+  const links = [['Try the checkout',checkout.path.slice(1)],['Font licenses','fonts/LICENSE.txt'],['Design inspiration','https://rust-lang.org/'],['Apache License 2.0','LICENSE.txt'],['Editor licenses','playground/editor-licenses.txt']]
   const body = parts.map(([id,title,copy])=>`<section id="${id}"><h2>${escape(title)}</h2><p>${escape(copy)}</p></section>`).join('\n')
-  const actions = links.map(([label,path])=>`<a href="../${path}">${label}</a>`).join(' ')
+  const actions = links.map(([label,path])=>`<a href="${path.startsWith('https:')?path:'../'+path}">${label}</a>`).join(' ')
   outputs.set('/about/index.html',doc(about,intro,contactSection+body+'<div class="links">'+actions+'</div>'))
   markdown(outputs,about,[intro,'## Get in touch\n\n'+invitation+' ['+contact+'](mailto:'+contact+') · [Try Rattle on GitHub]('+repository+')',...parts.map(([,title,copy])=>'## '+title+'\n\n'+copy),
-    links.map(([label,path])=>'['+label+']('+origin+'/'+path+')').join(' · ')])
+    links.map(([label,path])=>'['+label+']('+new URL(path,origin).href+')').join(' · ')])
 }
 
 function doc(p,summary,body) {
@@ -149,9 +141,10 @@ function doc(p,summary,body) {
 ${head(p)}
 <link rel="icon" href="${base}playground/logo.svg">
 <link rel="stylesheet" href="${base}review.css">
+<link rel="stylesheet" href="${base}site.css">
 <script defer src="${base}local-links.js"></script>
 </head>
-<body>
+<body class="document">
 ${nav(p)}
 <main class="wrap">
 <article class="lesson">
@@ -163,8 +156,7 @@ ${body}
 </article>
 ${more(p)}
 </main>
-<footer class="wrap">Try Rattle is an independent open-source project. Unaffiliated with Anthropic.
-<div class="links"><a href="index.md">Markdown</a><a href="${base}llms.txt">LLM index</a><a href="${base}api/v1/index.json">Example data</a>${p===about?'':`<a href="${base}about/">About, privacy &amp; licenses</a>`}${repoLink}${emailLink}</div></footer>
+${footer(p)}
 </body>
 </html>
 `
@@ -396,14 +388,14 @@ function checkoutIntro(row) {
       <p>You’re owed $${paid} − $${price} = $${due}. You got $${result}.</p>
       <p id="limit-check">“Did I give back $${paid} or less?” Yes. The register passes the check even though the customer is short $${due}.</p>
       <p id="exact-check">“Did I give back exactly $${stricter.expected}?” No. The same $${stricter.result} fails a check for exact change.</p>
-      <a href="./experiments/average/">Next experiment · Average →</a>
+      <a href="../average/">Next experiment · Average →</a>
     </noscript>`
 }
 function patch(outputs,p,body,extra={}) {
   const file = p.path+'index.html'
   let html = fs.readFileSync(path.join(dist,file),'utf8')
-  const footer = p===editor ? {} : {contact:repoLink+' · '+emailLink}
-  for (const [key,value] of Object.entries({head:head(p),content:body,...footer,...extra})) {
+  const chrome = p===editor ? {} : {nav:nav(p),footer:footer(p)}
+  for (const [key,value] of Object.entries({head:head(p),content:body,...chrome,...extra})) {
     const start=`<!-- discovery:${key} -->`, end=`<!-- /discovery:${key} -->`
     if (html.split(start).length!==2 || !html.includes(end)) throw new Error('Missing template markers in '+file)
     html=html.slice(0,html.indexOf(start)+start.length)+'\n'+value+'\n'+html.slice(html.indexOf(end))
@@ -427,29 +419,37 @@ async function render() {
   const cash = fixes.find(r=>r.exampleId==='change-b')
   const finding = `Fix B only promises never to give back more than you paid. Pay $${cash.sample.args[0]} for a $${cash.sample.args[1]} purchase and it gives back $${cash.sample.result} instead of $${cash.goal.sample.goal}. It passes all ${fmt(cash.counts.passed)} checks but shortchanges the customer on ${fmt(cash.goal.counts.mismatch)} pairs.`
   const policy = 'Only the change is measured. It is the amount paid above the price, or zero for an exact or short payment. Fix A checks exact payments only. Fix C gives the right change for every pair.'
-  const body = `<section id="findings" class="findings">
+  // Retain original root IDs as stable citations for published reports.
+  const receiptEvidence = base=>`<section id="findings" class="findings">
 <h2>How can the register pass every check and still owe you money?</h2>
 <p>${finding}</p>
 <table><caption>All pairs from 0 to 255 in the local interpreter</caption>
 <thead><tr><th scope="col">Fix</th><th scope="col">Contract passes</th><th scope="col">Excluded</th><th scope="col">Passed but wrong</th></tr></thead>
-<tbody>${fixes.map(r=>`<tr id="${r.exampleId}"><th scope="row"><a href=".${r.url.slice(origin.length)}">${r.exampleId.slice(-1).toUpperCase()}</a></th><td>${fmt(r.counts.passed)}</td><td>${fmt(r.counts.skipped)}</td><td>${fmt(r.goal.counts.mismatch)}</td></tr>`).join('')}</tbody>
+<tbody>${fixes.map(r=>`<tr id="${r.exampleId}"><th scope="row"><a href="${base+r.url.slice(origin.length+1)}">${r.exampleId.slice(-1).toUpperCase()}</a></th><td>${fmt(r.counts.passed)}</td><td>${fmt(r.counts.skipped)}</td><td>${fmt(r.goal.counts.mismatch)}</td></tr>`).join('')}</tbody>
 </table>
 <p>${policy}</p>
-<div class="links"><a href="./index.md">Read the three programs</a><a href="./api/v1/examples/change-b.json">Inspect change fix B data</a></div>
-</section>
-<details id="archive"><summary>Earlier example · High scores</summary>
+<div class="links"><a href="./index.md">Read the three programs</a><a href="${base}api/v1/examples/change-b.json">Inspect change fix B data</a></div>
+</section>`
+  const archive = `<details id="archive"><summary>Earlier example · High scores</summary>
 <p>${claim}</p>
 ${archived.map(r=>`<section id="${r.exampleId}"><h3>${escape(r.title)}</h3>${htmlCode(root,r)}</section>`).join('')}
-</details>${more(root)}`
-  patch(outputs,root,body,{
-    question:`    <p id="why">${escape(premise)} <em>${escape(question)}</em></p>`,
-    receipt:checkoutIntro(cash)
-  })
-  markdown(outputs,root,[premise+' '+question,root.description,finding,policy,`[Rattle vs Rust — two rules for the same checkout](${origin+comparisonPath}#checkout-exact)`,...fixes.map(mdCode),`[Next experiment · ${average.title}](${origin+average.path})`])
+</details>`
+  const sprite = fs.readFileSync(path.join(dist,'experiments/illustrations.svg'),'utf8')
+  outputs.set('/index.html',site.home({p:root,head,premise,question,sprite,evidence:receiptEvidence('./')+archive}))
+  outputs.set('/learn/index.html',site.learning(library,head))
+  patch(outputs,checkout,receiptEvidence('../../')+more(checkout),{receipt:checkoutIntro(cash)})
+  const experiments = site.lessons.map(([id,title,summary])=>`- [${title}](${origin}/experiments/${id}/) — ${summary}`).join('\n')
+  markdown(outputs,library,[library.description,site.readingLinks(origin+'/learn/',site.studyPaths),
+    site.readingLinks(origin+'/learn/',site.deeper),experiments,`[Open the playground](${origin}/playground/)`])
+  markdown(outputs,root,[root.description,premise+' '+question,`[Learn Rattle](${origin}/learn/)`,
+    '## Why Rattle?',site.readingLinks(origin,site.benefits),'## Try an experiment',experiments,
+    `[Rattle vs Rust — two rules for the same checkout](${origin+comparisonPath}#checkout-exact)`,
+    '## Get involved',site.readingLinks(origin,site.paths),finding,policy,claim,...fixes.map(mdCode)])
+  markdown(outputs,checkout,[checkout.description,finding,policy,...fixes.map(mdCode),`[Next experiment · ${average.title}](${origin+average.path})`])
   const overview = 'Run one small Rattle function with one or two byte inputs. The interpreter enumerates 256 values or 65,536 pairs. It skips inputs outside the precondition and checks each eligible calculation against the postcondition.'
   const listing = `<section class="examples-guide" id="examples-guide"><h2>How the Rattle playground works</h2>
 <p>${overview} ${scope}</p>
-<div class="links"><a href="../${average.path.slice(1)}">Average experiment</a><a href="../${counter.path.slice(1)}">Ticket counter</a><a href="../${balance.path.slice(1)}">Gift card</a><a href="..${sortPath}">Sorting model</a><a href="../learn/what-is-rattle/">What is Rattle?</a><a href="..${comparisonPath}">Rattle vs Rust</a><a href="../learn/contracts/">Contracts</a><a href="../learn/hello-world/">Hello world</a><a href="../agents/">For agents</a><a href="./index.md">Markdown</a><a href="../about/">About, privacy &amp; licenses</a>${repoLink}${emailLink}</div>
+<div class="links"><a href="../learn/">Learn Rattle</a><a href="../experiments/checkout/">Checkout experiment</a><a href="../${average.path.slice(1)}">Average experiment</a><a href="../${counter.path.slice(1)}">Ticket counter</a><a href="../${balance.path.slice(1)}">Gift card</a><a href="..${sortPath}">Sorting model</a><a href="../learn/what-is-rattle/">What is Rattle?</a><a href="..${comparisonPath}">Rattle vs Rust</a><a href="../learn/contracts/">Contracts</a><a href="../learn/hello-world/">Hello world</a><a href="../agents/">For agents</a><a href="./index.md">Markdown</a><a href="../about/">About, privacy &amp; licenses</a>${repoLink}${emailLink}</div>
 <h2>Seven examples to try</h2>
 ${examples.map(row=>`<section id="example-${row.exampleId}"><h3>${escape(row.title)}</h3><p>${escape(row.description)} ${escape(snippet(row))}</p>
 <details><summary>Read the original code</summary><pre><code>${escape(row.source)}</code></pre></details>

@@ -55,6 +55,10 @@ const fmt=n=>n.toLocaleString('en-US')
 let index=0, args=[], program, report, issue, runMs, revision=0, running=false, editor, gridWatch, full=false, shared=false, timer, saving
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const engine=RattleSubset, source=()=>editor.state.doc.toString()
+const isByte=n=>Number.isInteger(n)&&n>=0&&n<=255
+// Allow the worst-case JSON escaping of a full source plus the index and inputs.
+const maxStateLength=6*engine.MAX_SOURCE+256
+const decodeText=bytes=>new TextDecoder('utf-8',{fatal:true}).decode(bytes)
 const showToast=s=>{const box=$('#toast'); box.textContent=s; box.hidden=false; clearTimeout(timer); timer=setTimeout(()=>box.hidden=true,3000)}
 function applyControls(){
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
@@ -126,7 +130,7 @@ function refreshHeader(){
  $('#filename').textContent=(source().match(/\bfn\s+(\w+)/)?.[1]||'main').slice(0,30)+'.rt'
  $('#changed').hidden=source()===examples[index].code
  $('#exampleTitle').textContent=shared?'Imported code':examples[index].title
- $('#menu').innerHTML=examples.map((e,i)=>'<button data-id="'+i+'" class="'+(i===index&&!shared?'active':'')+'">'+icon(e.broken?'warn':'code',e.broken?'warn':'')+e.title+(i===index&&!shared?'<span class="spacer"></span>'+icon('check'):'')+'</button>').join('')
+ $('#menu').innerHTML=examples.map((e,i)=>'<button data-id="'+i+'" class="'+(i===index&&!shared?'active':'')+'">'+icon(e.broken?'warn':'code',e.broken?'warn':'')+esc(e.title)+(i===index&&!shared?'<span class="spacer"></span>'+icon('check'):'')+'</button>').join('')
  position()
 }
 function setHeaderSaved(ok){
@@ -161,7 +165,7 @@ function guide(){
   '<p><b>Input map</b> · The first input increases to the right and the second upwards. With a single parameter, values run from left to right in reading order. Select a tile to try an input. Each red tile contains at least one failure. For pairs, a tile groups 128 inputs and selects one representative. The counts above the map are exact.</p>'+
   '<p><b>Language</b> · Use one function with one or two <code>u8</code> parameters, <code>if / else</code>, parentheses, integer operations, comparisons and <code>max</code> or <code>min</code> contracts. Open Hello world to print text.</p>'+
   '<p><b>Contracts</b> · <code>requires</code> restricts inputs. <code>ensures</code> states what the result must satisfy. Use <code>≡</code> for equality, <code>×</code> for and, <code>⊎</code> for or. Insert these with the buttons below the editor.</p>'+
-  '<p>Run with <code>'+$('kbd').textContent+'</code></p>'+more())
+  '<p>Run with <code>'+esc($('kbd').textContent)+'</code></p>'+more())
 }
 function more(){return '<p><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">Rattle language guide</a></p>'}
 function about(){
@@ -189,8 +193,9 @@ function renderSample(){
  $('.sample h2 span').textContent=t(program?.output?'console':'call')
  if(!program){out.textContent=running?t('working'):issue?t('unsupported'):t('runFirst');return}
  if(program.output){out.textContent=program.output.join('\n')||'No output.';return}
- area.innerHTML=program.names.map((name,i)=>'<label><span>'+esc(name)+'</span><input aria-label="'+esc(name)+'" data-n="'+i+'" type="number" min="0" max="255" inputmode="numeric" value="'+(args[i]??'')+'"></label>').join('')+'<span class="hint">u8 · 0–255</span>'
+ area.innerHTML=program.names.map((name,i)=>'<label><span>'+esc(name)+'</span><input aria-label="'+esc(name)+'" data-n="'+i+'" type="number" min="0" max="255" inputmode="numeric"></label>').join('')+'<span class="hint">u8 · 0–255</span>'
  area.querySelectorAll('input').forEach((el,i)=>{
+   el.value=args[i]??''
    el.oninput=()=>{args[i]=el.value===''?null:Number(el.value);output();persist()}
  })
  output()
@@ -198,14 +203,14 @@ function renderSample(){
 function output(){
  const el=$('#output')
  el.className=''
- if(args.some(v=>!Number.isInteger(v)||v<0||v>255)){
+ if(!args.every(isByte)){
    el.textContent=t('badInput');el.className='bad';return
  }
  const r=engine.run(program,args,true)
  const name='<span>'+esc(callText(args))+'</span>'
  let tail=r.trace?.map(([condition,test])=>esc(condition)+' '+(test?'✓':'✗')).join(' · ')||''
  if(r.kind!=='ok'){el.className='bad';tail=esc(t(r.kind))+' · '+esc(resultText(r))}
- el.innerHTML=name+(r.result!==undefined?icon('arrow')+'<span class="val">'+r.result+'</span>':'')+
+ el.innerHTML=name+(r.result!==undefined?icon('arrow')+'<span class="val">'+esc(r.result)+'</span>':'')+
  (tail?'<span class="detail">'+tail+'</span>':'')
 }
 function useArgs(values){
@@ -230,7 +235,7 @@ function render(){
  }
  if(program?.output){
    area.innerHTML=message('terminal','Program ran','Text was sent to the console.','idle')+
-    '<div class="notes"><p>This example prints a message. Open the example below to see how input checks work.</p><button class="btn" id="openMax">'+examples[0].title+'</button></div>'
+    '<div class="notes"><p>This example prints a message. Open the example below to see how input checks work.</p><button class="btn" id="openMax">'+esc(examples[0].title)+'</button></div>'
    $('#openMax').onclick=()=>selectExample(0);return
  }
  if(!report){
@@ -366,12 +371,13 @@ async function runAll(manual=false){
  if(full&&manual)toggleEditor()
  const tag=++revision
  running=true;$('#go').disabled=true;issue=null;program=null;report=null
+ render()
  const start=performance.now()
  try{
   const p=engine.parse(source())
   const r=p.output?null:await engine.check(p,()=>tag!==revision)
   if(tag!==revision)return
-  args=p.names.map((_,i)=>Number.isInteger(args[i])&&args[i]>=0&&args[i]<=255?args[i]:i?180:42)
+  args=p.names.map((_,i)=>isByte(args[i])?args[i]:i?180:42)
   report=r;program=p;runMs=performance.now()-start
  }catch(e){
    if(tag!==revision)return
@@ -392,11 +398,22 @@ function toggleEditor(){
  b.innerHTML=icon(b.dataset.title)
  b.setAttribute('aria-label',b.title=t(b.dataset.title))
 }
-function checkState(obj){
- if(typeof obj?.code!=='string'||obj.code.length>engine.MAX_SOURCE||!Number.isInteger(obj.index)||!examples[obj.index]||!Array.isArray(obj.args)||obj.args.length>2)return
- if(obj.args.every(v=>v===null||Number.isSafeInteger(v)))return obj
+function readState(raw,fromLink=false){
+ if(typeof raw!=='string'||raw.length>maxStateLength)return
+ const obj=JSON.parse(raw)
+ if(typeof obj?.code!=='string'||obj.code.length>engine.MAX_SOURCE)return
+ const {index,code,args}=obj
+ if(!Number.isInteger(index)||index<0||index>=examples.length||!Array.isArray(args)||args.length>2)return
+ // A draft can have a temporarily blank field. A shared example must reproduce its exact inputs.
+ if(fromLink ? !args.every(isByte) : !args.every(v=>v===null||Number.isFinite(v)))return
+ return {index,code,args:args.map(v=>isByte(v)?v:null)}
 }
-function savedState(key){try{return checkState(JSON.parse(get(key)))}catch{return null}}
+function savedState(key){
+ try{
+  const state=readState(get(key))
+  if(state&&(key==='last'||key==='ex.'+state.index))return state
+ }catch{}
+}
 function selectExample(i){
  const state=savedState('ex.'+i)
  load(i,state);closeMenu()
@@ -464,6 +481,7 @@ $('#download').onclick=()=>{
 }
 $('#share').onclick=()=>{
  if(offline)return openFile()
+ if(!args.every(isByte))return showToast(t('badInput'))
  modal('Share this example?', '<p>The link includes your code and input values. Anyone with the link can read them. Remove secrets and personal details before copying.</p><div class="row"><button id="cancel">Cancel</button><button id="confirm" class="btn main">Copy link</button></div>')
  $('#cancel').onclick=()=>$('#dialog').close()
  $('#confirm').onclick=()=>{
@@ -475,16 +493,24 @@ $('#share').onclick=()=>{
 }
 function init(){
  if(location.hash.startsWith('#code=')){
+   let data
    try{
-     if(location.hash.length>70000)throw Error()
+     if(location.hash.length>6+4*Math.ceil(maxStateLength/3))throw Error()
      const s=atob(location.hash.slice(6).replaceAll('-','+').replaceAll('_','/'))
-     const data=checkState(JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0)))))
-     if(!data)throw Error()
-     load(data.index,data,true)
-     if (document.querySelector('.examples-guide')) window.scrollTo(0,0)
+     data=readState(decodeText(Uint8Array.from(s,c=>c.charCodeAt(0))),true)
+   }catch{}
+   if(!data){
+     // A broken link must never reveal or overwrite a saved local program.
+     const fresh=!editor
+     if(fresh)load(0,undefined,true)
+     showToast(fresh?'Invalid code link. Showing the maximum example.':'Invalid code link. Your work is unchanged.')
      return
-   }catch{showToast('Invalid code link.')}
+   }
+   load(data.index,data,true)
+   if(document.querySelector('.examples-guide'))window.scrollTo(0,0)
+   return
  }
+ if(editor)return // Reading a section on this page must not replace the current edit.
  const data=savedState('last')
  load(data?.index??0,data)
 }
@@ -495,14 +521,14 @@ function openFile(){
   if(!f)return
   try{
    if(f.size>engine.MAX_SOURCE*4)throw Error()
-   const code=await f.text()
+   const code=decodeText(await f.arrayBuffer())
    if(code.length>engine.MAX_SOURCE)throw Error()
    const loadFile=()=>load(0,{code,args:[42,180]},true)
    if(!shared)return loadFile()
    modal('Open file','<p>Discard edits to the imported file and open a new one?</p><div class="row"><button id="cancel">'+t('cancel')+'</button><button class="btn main" id="confirm">Open</button></div>')
    $('#cancel').onclick=()=>$('#dialog').close()
    $('#confirm').onclick=()=>{$('#dialog').close();loadFile()}
-  }catch{showToast('Unable to read file. Limit 8192 characters.')}
+  }catch{showToast('Use a UTF-8 text file up to 8192 characters.')}
  }
  picker.click()
 }
@@ -512,7 +538,7 @@ init()
 function explain(){
  const p=program
  if(!p||p.output)return
- const valid=args.every(v=>Number.isInteger(v)&&v>=0&&v<=255)
+ const valid=args.every(isByte)
  const choice=valid?args:report?.first?.args||p.names.map(()=>0)
  const r=engine.run(p,choice,true)
  const ex=examples.find(item=>item.code===source())
@@ -547,7 +573,7 @@ function explain(){
   ]
  }
  const lines=notes[ex?.id]||[]
- const lead=esc(callText(choice))+' → '+(r.result??esc(t(r.kind)))
+ const lead=esc(callText(choice))+' → '+esc(r.result??t(r.kind))
  let html='<div class="codebox">'+lead+'</div>'
  if(r.trace?.length)html+='<p>'+r.trace.map(([s,v])=>'<code>'+esc(s)+'</code> '+(v?'true':'false')).join(' · ')+'</p>'
  if(r.kind!=='ok')html+='<p>'+esc(resultText(r))+'</p>'

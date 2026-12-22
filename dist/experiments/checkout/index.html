@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- discovery:head -->
+<title>Where’s my $30 in change? | Rattle checkout experiment</title>
+<meta name="description" content="You pay $100 for a $70 purchase and get nothing back. Compare three AI fixes in a Rattle playground and find the missing $30.">
+<link rel="canonical" href="https://tryrattle.org/experiments/checkout/">
+<link rel="alternate" type="text/markdown" href="https://tryrattle.org/experiments/checkout/index.md">
+<link rel="describedby" href="https://tryrattle.org/llms.txt">
+<link rel="api-catalog" href="https://tryrattle.org/.well-known/api-catalog">
+<link rel="service-desc" type="application/json" href="https://tryrattle.org/openapi.json">
+<meta property="og:title" content="Where’s my $30 in change? | Rattle checkout experiment">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryrattle.org/experiments/checkout/">
+<meta property="og:site_name" content="Try Rattle">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="You pay $100 for a $70 purchase and get nothing back. Compare three AI fixes in a Rattle playground and find the missing $30.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tryrattle.org/#website","url":"https://tryrattle.org/","name":"Try Rattle","inLanguage":"en"},{"@type":"WebPage","@id":"https://tryrattle.org/experiments/checkout/#page","url":"https://tryrattle.org/experiments/checkout/","name":"Where’s my $30 in change? | Rattle checkout experiment","description":"You pay $100 for a $70 purchase and get nothing back. Compare three AI fixes in a Rattle playground and find the missing $30.","inLanguage":"en","isPartOf":{"@id":"https://tryrattle.org/#website"}}]}</script>
+<!-- /discovery:head -->
+  <link rel="icon" href="../../playground/logo.svg">
+  <link rel="stylesheet" href="../../review.css">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="./checkout.css">
+  <script defer src="../../playground/engine.js"></script>
+  <script defer src="../../compare.js"></script>
+  <script defer src="../../scores.js"></script>
+  <script defer src="../../change.js"></script>
+  <script defer src="../guide.js"></script>
+  <script defer src="./steps.js"></script>
+  <script defer src="./art.js"></script>
+  <script defer src="../../review.js"></script>
+  <script defer src="../../playground/agent.js"></script>
+  <script defer src="../../local-links.js"></script>
+  <link rel="stylesheet" href="../../site.css">
+</head>
+<body class="experiment">
+<!-- discovery:nav -->
+<header class="mast">
+<a class="brand" href="../../" aria-label="Try Rattle home"><img src="../../playground/logo.svg" alt="" width="59" height="59">Try Rattle</a>
+<nav aria-label="Main"><a href="../../learn/">Learn</a><a href="../../playground/">Playground</a><a href="../../#experiments" aria-current="location">Experiments</a><a href="../../learn/rattle-vs-rust/">Rattle vs Rust</a><a href="../../agents/">For Agents</a><a href="https://github.com/huseyinasan/rattle-playground">GitHub</a><a href="../../about/">About</a></nav>
+</header>
+<!-- /discovery:nav -->
+<main class="wrap">
+  <div class="story" id="story">
+    <div class="chapter">
+      <span class="eyebrow">Experiment 01 &nbsp; / &nbsp; Checkout</span>
+      <div id="progress" hidden>
+        <span id="segments" aria-hidden="true"></span>
+        <span id="stage"></span>
+      </div>
+    </div>
+    <!-- discovery:receipt -->
+<h1 id="title" tabindex="-1">Where’s my $30 in change?</h1>
+    <p id="lead">You pay $100 for a $70 item. The register gives you $0 back.</p>
+    <noscript>
+      <h2>Did I get my $30 back?</h2>
+      <p>You’re owed $100 − $70 = $30. You got $0.</p>
+      <p id="limit-check">“Did I give back $100 or less?” Yes. The register passes the check even though the customer is short $30.</p>
+      <p id="exact-check">“Did I give back exactly $30?” No. The same $0 fails a check for exact change.</p>
+      <a href="../average/">Next experiment · Average →</a>
+    </noscript>
+<!-- /discovery:receipt -->
+    <section id="lab" hidden aria-label="Guided experiment">
+      <div class="board">
+        <svg id="scene" aria-hidden="true" focusable="false"></svg>
+        <div class="player" role="group" aria-label="Diagram animation">
+          <button id="play" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><path id="symbol" fill="currentColor"></path></svg>
+            <span id="play-label">Play</span>
+          </button>
+          <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Animation position">
+          <span id="time"></span>
+        </div>
+        <p id="invalid" role="alert" hidden>Enter two whole numbers from 0 to 255.</p>
+      </div>
+      <div class="response">
+        <div id="predict">
+          <h2 id="question"></h2>
+          <div class="choices" role="group" aria-labelledby="question">
+            <button data-predict="pass">Yes, it passes</button>
+            <button data-predict="fail">No, it fails</button>
+          </div>
+        </div>
+        <div id="review" hidden>
+          <p id="explanation" role="status" aria-atomic="true"></p>
+          <div id="fixes" hidden>
+            <h2 id="choose"></h2>
+            <div class="picks" role="group" aria-labelledby="choose">
+              <button data-fix="0"><span>A</span>Only check exact payments</button>
+              <button data-fix="1"><span>B</span>Set a limit on change</button>
+              <button data-fix="2"><span>C</span>Give back the difference</button>
+            </div>
+          </div>
+          <button id="switch-check" class="action"></button>
+        </div>
+        <fieldset id="transfer" hidden>
+          <legend>Could the 90-minute delivery pass the written check?</legend>
+          <div class="choices">
+            <button data-answer="yes" aria-pressed="false">Yes</button>
+            <button data-answer="no" aria-pressed="false">No</button>
+          </div>
+          <p role="status" id="feedback"></p>
+        </fieldset>
+      </div>
+      <div class="paging">
+        <button id="previous" hidden>← Back</button>
+        <a id="next" href="../average/">Next experiment · Average →</a>
+        <button id="restart" hidden>Start over</button>
+      </div>
+      <div class="notes" id="tools">
+        <details id="custom">
+          <summary>Change the numbers</summary>
+          <div class="inputs">
+            <label>Cash paid ($)<input id="paid" type="number" inputmode="numeric" min="0" max="255" required aria-describedby="domain"></label>
+            <label>Price ($)<input id="price" type="number" inputmode="numeric" min="0" max="255" required aria-describedby="domain"></label>
+            <div class="presets">
+              <button id="sample">Original receipt</button>
+              <button id="equal">Exact payment</button>
+            </div>
+          </div>
+          <p id="domain">Use whole dollars from 0 to 255. Exact payments and short payments earn no change.</p>
+        </details>
+        <details id="inspect">
+          <summary>See the Rattle code and test results</summary>
+          <div class="inspection">
+            <div>
+              <p id="rule"></p>
+              <pre><code id="source"></code></pre>
+              <a id="edit">Edit this program in the playground ↗</a>
+            </div>
+            <div id="totals" role="status">
+              <p id="actual"></p>
+              <p id="due"></p>
+              <p id="reading"></p>
+            </div>
+          </div>
+          <div id="coverage">
+            <div class="cap">All 65,536 pairs · Local check</div>
+            <p id="map-help">Pick a point to try another payment, or use the fields under Change the numbers.</p>
+            <div class="graph">
+              <div class="plot">
+                <canvas id="map" width="256" height="256" aria-label="Payment and price pairs by outcome. Use Change the numbers to select a pair. Counts follow the map." role="img"></canvas>
+                <span id="dot"></span>
+                <span class="v">Price ↑</span><span class="h">Paid →</span>
+                <span class="maxy">255</span><span class="zero">0</span><span class="maxx">255</span>
+              </div>
+              <div id="legend" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="scope">Each input is a byte, a whole number from 0 to 255. The local interpreter checks every pair. It produces no formal proof.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+  <details id="notes" class="notes" open>
+    <summary>Read the findings and compare all three fixes</summary>
+
+  <section id="about">
+    <h2>What did we check?</h2>
+    <div>
+      <p>Rattle lets you write down the conditions a function assumes and the promises it makes. You decide whether those promises describe the outcome you want.</p>
+      <p>These three illustrative fixes run in an independent browser interpreter. It checks every payment and price from $0 to $255 in whole dollars. A short payment earns no change. This example only calculates change, leaving sale approval and refunds outside its scope. In the promise, subtraction stops at zero. Excluded pairs have no promised result. This exercise uses a small subset of Rattle and produces no AnTT proof.</p>
+      <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">Read the original language guide ↗</a>
+    </div>
+  </section>
+  <!-- discovery:content -->
+<section id="findings" class="findings">
+<h2>How can the register pass every check and still owe you money?</h2>
+<p>Fix B only promises never to give back more than you paid. Pay $100 for a $70 purchase and it gives back $0 instead of $30. It passes all 65,536 checks but shortchanges the customer on 32,640 pairs.</p>
+<table><caption>All pairs from 0 to 255 in the local interpreter</caption>
+<thead><tr><th scope="col">Fix</th><th scope="col">Contract passes</th><th scope="col">Excluded</th><th scope="col">Passed but wrong</th></tr></thead>
+<tbody><tr id="change-a"><th scope="row"><a href="../../api/v1/examples/change-a.json">A</a></th><td>256</td><td>65,280</td><td>0</td></tr><tr id="change-b"><th scope="row"><a href="../../api/v1/examples/change-b.json">B</a></th><td>65,536</td><td>0</td><td>32,640</td></tr><tr id="change-c"><th scope="row"><a href="../../api/v1/examples/change-c.json">C</a></th><td>65,536</td><td>0</td><td>0</td></tr></tbody>
+</table>
+<p>Only the change is measured. It is the amount paid above the price, or zero for an exact or short payment. Fix A checks exact payments only. Fix C gives the right change for every pair.</p>
+<div class="links"><a href="./index.md">Read the three programs</a><a href="../../api/v1/examples/change-b.json">Inspect change fix B data</a></div>
+</section><section class="reading" id="learn"><h2>Continue exploring</h2><ul>
+<li><a href="../../learn/what-is-rattle/">What is Rattle?</a></li>
+<li><a href="../../learn/rattle-vs-rust/">Rattle vs Rust</a></li>
+<li><a href="../../learn/contracts/">How do requires and ensures work in Rattle?</a></li>
+<li><a href="../../learn/hello-world/">How do you print Hello, world! in Rattle?</a></li>
+<li><a href="../../experiments/average/">Can a broken average pass every check?</a></li>
+<li><a href="../../experiments/counter/">What happens after ticket 255?</a></li>
+<li><a href="../../experiments/balance/">Your card was declined. Now what?</a></li>
+<li><a href="../../experiments/sort/">Can an empty list pass a sorting check?</a></li>
+<li><a href="../../agents/">Try Rattle for agents</a></li>
+</ul></section>
+<!-- /discovery:content -->
+  </details>
+</main>
+<!-- discovery:footer -->
+<footer class="site-end"><div class="measure">
+  <div class="columns">
+    <div><h2>Learn Rattle</h2>
+    <a href="../../learn/">Learning guide</a>
+    <a href="../../#experiments">All experiments</a>
+    <a href="../../playground/">Playground</a>
+    <a href="../../learn/rattle-vs-rust/">Rattle vs Rust</a></div>
+    <div><h2>For agents</h2><a href="../../agents/">Agent guide</a>
+    <a href="index.md">This page in Markdown</a>
+    <a href="../../llms.txt">LLM index</a>
+    <a href="../../api/v1/index.json">Example data</a></div>
+    <div><h2>Project</h2><a href="../../about/">About, privacy &amp; licenses</a>
+    <a href="https://github.com/huseyinasan/rattle-playground">Try Rattle on GitHub</a>
+    <a href="https://github.com/huseyinasan/rattle-playground/issues">Report an issue</a>
+    <a href="mailto:hello@tryrattle.org">hello@tryrattle.org</a></div>
+  </div>
+  <p>Try Rattle is an independent open-source project. Unaffiliated with Anthropic.</p>
+</div></footer>
+<!-- /discovery:footer -->
+</body>
+</html>

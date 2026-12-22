@@ -94,7 +94,7 @@ fn returns_change() {
         `“Keep the current code. Find a receipt that passes the upper limit but leaves the customer short.”`,
         `Suppose the agent makes the register return $${due} every time. It passes that first receipt. Now change the price to $${nextPrice}. You paid $${nextPaid}, so you should get $${nextDue}. The fixed amount leaves you $${nextDue-due} short. The exact rule catches the mistake on the second receipt too.`
       ],
-      links:[{label:'Try the checkout experiment',url:'/'},{label:'Read about requires and ensures',url:'/learn/contracts/'}]
+      links:[{label:'Try the checkout experiment',url:'/experiments/checkout/'},{label:'Read about requires and ensures',url:'/learn/contracts/'}]
     }
   ]
 }

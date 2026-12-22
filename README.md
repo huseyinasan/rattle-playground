@@ -6,7 +6,7 @@ An independent, open-source Rattle playground for people reviewing code written 
 
 ## Try it
 
-[Try the $30 checkout](https://tryrattle.org/) · [Open the playground](https://tryrattle.org/playground/) · [Rattle vs Rust](https://tryrattle.org/learn/rattle-vs-rust/) · [Read the agent guide](https://tryrattle.org/agents/)
+[Try Rattle](https://tryrattle.org/) · [Try the $30 checkout](https://tryrattle.org/experiments/checkout/) · [Open the playground](https://tryrattle.org/playground/) · [Rattle vs Rust](https://tryrattle.org/learn/rattle-vs-rust/) · [Read the agent guide](https://tryrattle.org/agents/)
 
 Open `dist/index.html` in a browser, or use Node.js 20+ to preview the site locally. There are no packages to install.
 
@@ -15,7 +15,9 @@ npm test
 npm run dev
 ```
 
-Open [the checkout review](http://127.0.0.1:4173/), [the average experiment](http://127.0.0.1:4173/experiments/average/), [the ticket counter](http://127.0.0.1:4173/experiments/counter/), [the gift card](http://127.0.0.1:4173/experiments/balance/), [the sorting experiment](http://127.0.0.1:4173/experiments/sort/) or [the playground](http://127.0.0.1:4173/playground/). Stop the server with Ctrl+C. Run `npm run bundle:editor` to create a portable, standalone HTML copy of the editor only.
+If port 4173 is already in use, run `npm run dev -- --port 4174` and open [the alternate preview](http://127.0.0.1:4174/).
+
+Open [the home page](http://127.0.0.1:4173/) and select **Get Started**. You can also open [the learning guide](http://127.0.0.1:4173/learn/), [the checkout review](http://127.0.0.1:4173/experiments/checkout/), [the average experiment](http://127.0.0.1:4173/experiments/average/), [the ticket counter](http://127.0.0.1:4173/experiments/counter/), [the gift card](http://127.0.0.1:4173/experiments/balance/), [the sorting experiment](http://127.0.0.1:4173/experiments/sort/) or [the playground](http://127.0.0.1:4173/playground/). Stop the server with Ctrl+C. Run `npm run bundle:editor` to create a portable, standalone HTML copy of the editor only.
 
 ## How experiments work
 
@@ -112,7 +114,8 @@ After the browser and HTTP checks, `npm run release:prepare` runs the tests and 
 
 | Location | Contents |
 | --- | --- |
-| `dist/index.html`, `review.js`, `review.css`, `dist/experiments/checkout/` | The checkout review, diagrams and comprehension question |
+| `scripts/site.cjs`, `dist/site.css`, `dist/experiments/illustrations.svg` | Home and Learn pages, shared navigation, footer, original illustrations and styles |
+| `dist/review.js`, `dist/review.css`, `dist/experiments/checkout/` | The checkout review, diagrams and comprehension question |
 | `dist/experiments/guide.js`, `guide.css` | Shared SVG helpers, playback controls, step indicator and layout for all experiments |
 | `dist/change.js` | Checkout candidates and independent goal |
 | `dist/scores.js`, `dist/compare.js` | Archived score candidates and the shared comparison of byte pairs with an independent goal |
@@ -124,7 +127,7 @@ After the browser and HTTP checks, `npm run release:prepare` runs the tests and 
 | `tests/` | Interpreter, lessons, CLI, HTTP, discovery and browser tool tests |
 | `serve.cjs`, `bundle.cjs` | Local server and portable editor builder |
 
-The public directory contains both authored and generated files. Keep it under version control and never clear it. In the home, average, counter, balance, sorting and editor HTML, the build updates only the marked discovery sections. Edit those through `scripts/build.cjs`. The average and balance pages run each selected pair locally and use the generated reports for the all-pairs totals. Change guides in `scripts/guides.cjs`, the comparison in `scripts/rust-comparison.cjs` and catalog formats or public header rules in `scripts/discovery.cjs`. The editor, CLI and downloadable checker share the same bounded interpreter. Rebuild after changes and commit the refreshed files with the source.
+The public directory contains both authored and generated files. Keep it under version control and never clear it. The build generates the home and Learn pages in full. On experiment and editor pages, it updates the marked sections in the HTML. Review `scripts/build.cjs` before editing them. The average and balance pages run each selected pair locally and use the generated reports for the all-pairs totals. Change guides in `scripts/guides.cjs`, the comparison in `scripts/rust-comparison.cjs` and catalog formats in `scripts/discovery.cjs` and the shared HTTP security policy in `scripts/headers.cjs`. The editor, CLI and downloadable checker share the same bounded interpreter. Rebuild after changes and commit the refreshed files with the source.
 
 ## Contact
 
@@ -136,4 +139,4 @@ Questions, corrections and suggestions are welcome at [hello@tryrattle.org](mail
 
 Built-in example edits can be stored in the browser. Download an edited .rt file to keep it. The hosted share control puts source and inputs in the link fragment. Anyone with the link can read them. Links provide no confidentiality. Opened from a local file, the editor offers file import instead.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) before submitting a change. Original project files are offered under [Apache-2.0](LICENSE). The bundled editor keeps its [own notices](dist/playground/editor-licenses.txt).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) before submitting a change. Original project files are offered under [Apache-2.0](LICENSE). The bundled editor keeps its [own notices](dist/playground/editor-licenses.txt). The page layout takes inspiration from the [Rust website](https://rust-lang.org/). Alfa Slab One and Fira Sans are served locally under the [SIL Open Font License](dist/fonts/LICENSE.txt).

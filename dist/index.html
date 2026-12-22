@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- discovery:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try Rattle | Interactive Rattle Playground</title>
-<meta name="description" content="You pay $100 for a $70 purchase and get nothing back. Compare three AI fixes in a Rattle playground and find the missing $30.">
+<meta name="description" content="Learn Rattle with five interactive experiments. Test the rules behind AI-written code, compare Rattle with Rust and try the playground in your browser.">
 <link rel="canonical" href="https://tryrattle.org/">
 <link rel="alternate" type="text/markdown" href="https://tryrattle.org/index.md">
 <link rel="describedby" href="https://tryrattle.org/llms.txt">
@@ -16,159 +15,149 @@
 <meta property="og:url" content="https://tryrattle.org/">
 <meta property="og:site_name" content="Try Rattle">
 <meta name="twitter:card" content="summary">
-<meta property="og:description" content="You pay $100 for a $70 purchase and get nothing back. Compare three AI fixes in a Rattle playground and find the missing $30.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tryrattle.org/#website","url":"https://tryrattle.org/","name":"Try Rattle","inLanguage":"en"},{"@type":"WebPage","@id":"https://tryrattle.org/#page","url":"https://tryrattle.org/","name":"Try Rattle | Interactive Rattle Playground","description":"You pay $100 for a $70 purchase and get nothing back. Compare three AI fixes in a Rattle playground and find the missing $30.","inLanguage":"en","isPartOf":{"@id":"https://tryrattle.org/#website"}}]}</script>
-<!-- /discovery:head -->
-  <link rel="icon" href="./playground/logo.svg">
-  <link rel="stylesheet" href="./review.css">
-  <link rel="stylesheet" href="./experiments/guide.css">
-  <link rel="stylesheet" href="./experiments/checkout/checkout.css">
-  <script defer src="./playground/engine.js"></script>
-  <script defer src="./compare.js"></script>
-  <script defer src="./scores.js"></script>
-  <script defer src="./change.js"></script>
-  <script defer src="./experiments/guide.js"></script>
-  <script defer src="./experiments/checkout/steps.js"></script>
-  <script defer src="./experiments/checkout/art.js"></script>
-  <script defer src="./review.js"></script>
-  <script defer src="./playground/agent.js"></script>
-  <script defer src="./local-links.js"></script>
+<meta property="og:description" content="Learn Rattle with five interactive experiments. Test the rules behind AI-written code, compare Rattle with Rust and try the playground in your browser.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tryrattle.org/#website","url":"https://tryrattle.org/","name":"Try Rattle","inLanguage":"en"},{"@type":"WebPage","@id":"https://tryrattle.org/#page","url":"https://tryrattle.org/","name":"Try Rattle | Interactive Rattle Playground","description":"Learn Rattle with five interactive experiments. Test the rules behind AI-written code, compare Rattle with Rust and try the playground in your browser.","inLanguage":"en","isPartOf":{"@id":"https://tryrattle.org/#website"}}]}</script>
+<link rel="icon" href="./playground/logo.svg">
+<link rel="stylesheet" href="./review.css">
+<link rel="stylesheet" href="./site.css">
+<script defer src="./playground/engine.js"></script>
+<script defer src="./compare.js"></script>
+<script defer src="./change.js"></script>
+<script defer src="./scores.js"></script>
+<script defer src="./playground/agent.js"></script>
+<script defer src="./local-links.js"></script>
 </head>
-<body>
-<header>
-  <div class="wrap bar">
-    <span class="brand"><img src="./playground/logo.svg" alt="" width="34" height="34">Try Rattle</span>
-    <!-- discovery:question -->
-    <p id="why">If AI can write code and prove it correct, <em>who checks that it’s proving the right thing?</em></p>
-<!-- /discovery:question -->
-    <nav><a href="#learn">Learn</a><a href="./agents/">For agents</a><a class="open" href="./playground/">Open playground <span aria-hidden="true">↗</span></a></nav>
-  </div>
+<body class="landing">
+<header class="mast">
+<a class="brand" href="./" aria-label="Try Rattle home"><img src="./playground/logo.svg#light" alt="" width="59" height="59"></a>
+<nav aria-label="Main"><a href="./learn/">Learn</a><a href="./playground/">Playground</a><a href="#experiments">Experiments</a><a href="./learn/rattle-vs-rust/">Rattle vs Rust</a><a href="./agents/">For Agents</a><a href="https://github.com/huseyinasan/rattle-playground">GitHub</a><a href="./about/">About</a></nav>
 </header>
-<main class="wrap">
-  <div class="story" id="story">
-    <div class="chapter">
-      <span class="eyebrow">Experiment 01 &nbsp; / &nbsp; Checkout</span>
-      <div id="progress" hidden>
-        <span id="segments" aria-hidden="true"></span>
-        <span id="stage"></span>
-      </div>
-    </div>
-    <!-- discovery:receipt -->
-<h1 id="title" tabindex="-1">Where’s my $30 in change?</h1>
-    <p id="lead">You pay $100 for a $70 item. The register gives you $0 back.</p>
-    <noscript>
-      <h2>Did I get my $30 back?</h2>
-      <p>You’re owed $100 − $70 = $30. You got $0.</p>
-      <p id="limit-check">“Did I give back $100 or less?” Yes. The register passes the check even though the customer is short $30.</p>
-      <p id="exact-check">“Did I give back exactly $30?” No. The same $0 fails a check for exact change.</p>
-      <a href="./experiments/average/">Next experiment · Average →</a>
-    </noscript>
-<!-- /discovery:receipt -->
-    <section id="lab" hidden aria-label="Guided experiment">
-      <div class="board">
-        <svg id="scene" aria-hidden="true" focusable="false"></svg>
-        <div class="player" role="group" aria-label="Diagram animation">
-          <button id="play" type="button">
-            <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><path id="symbol" fill="currentColor"></path></svg>
-            <span id="play-label">Play</span>
-          </button>
-          <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Animation position">
-          <span id="time"></span>
-        </div>
-        <p id="invalid" role="alert" hidden>Enter two whole numbers from 0 to 255.</p>
-      </div>
-      <div class="response">
-        <div id="predict">
-          <h2 id="question"></h2>
-          <div class="choices" role="group" aria-labelledby="question">
-            <button data-predict="pass">Yes, it passes</button>
-            <button data-predict="fail">No, it fails</button>
-          </div>
-        </div>
-        <div id="review" hidden>
-          <p id="explanation" role="status" aria-atomic="true"></p>
-          <div id="fixes" hidden>
-            <h2 id="choose"></h2>
-            <div class="picks" role="group" aria-labelledby="choose">
-              <button data-fix="0"><span>A</span>Only check exact payments</button>
-              <button data-fix="1"><span>B</span>Set a limit on change</button>
-              <button data-fix="2"><span>C</span>Give back the difference</button>
-            </div>
-          </div>
-          <button id="switch-check" class="action"></button>
-        </div>
-        <fieldset id="transfer" hidden>
-          <legend>Could the 90-minute delivery pass the written check?</legend>
-          <div class="choices">
-            <button data-answer="yes" aria-pressed="false">Yes</button>
-            <button data-answer="no" aria-pressed="false">No</button>
-          </div>
-          <p role="status" id="feedback"></p>
-        </fieldset>
-      </div>
-      <div class="paging">
-        <button id="previous" hidden>← Back</button>
-        <a id="next" href="./experiments/average/">Next experiment · Average →</a>
-        <button id="restart" hidden>Start over</button>
-      </div>
-      <div class="notes" id="tools">
-        <details id="custom">
-          <summary>Change the numbers</summary>
-          <div class="inputs">
-            <label>Cash paid ($)<input id="paid" type="number" inputmode="numeric" min="0" max="255" required aria-describedby="domain"></label>
-            <label>Price ($)<input id="price" type="number" inputmode="numeric" min="0" max="255" required aria-describedby="domain"></label>
-            <div class="presets">
-              <button id="sample">Original receipt</button>
-              <button id="equal">Exact payment</button>
-            </div>
-          </div>
-          <p id="domain">Use whole dollars from 0 to 255. Exact payments and short payments earn no change.</p>
-        </details>
-        <details id="inspect">
-          <summary>See the Rattle code and test results</summary>
-          <div class="inspection">
-            <div>
-              <p id="rule"></p>
-              <pre><code id="source"></code></pre>
-              <a id="edit">Edit this program in the playground ↗</a>
-            </div>
-            <div id="totals" role="status">
-              <p id="actual"></p>
-              <p id="due"></p>
-              <p id="reading"></p>
-            </div>
-          </div>
-          <div id="coverage">
-            <div class="cap">All 65,536 pairs · Local check</div>
-            <p id="map-help">Pick a point to try another payment, or use the fields under Change the numbers.</p>
-            <div class="graph">
-              <div class="plot">
-                <canvas id="map" width="256" height="256" aria-label="Payment and price pairs by outcome. Use Change the numbers to select a pair. Counts follow the map." role="img"></canvas>
-                <span id="dot"></span>
-                <span class="v">Price ↑</span><span class="h">Paid →</span>
-                <span class="maxy">255</span><span class="zero">0</span><span class="maxx">255</span>
-              </div>
-              <div id="legend" aria-live="polite"></div>
-            </div>
-          </div>
-          <p class="scope">Each input is a byte, a whole number from 0 to 255. The local interpreter checks every pair. It produces no formal proof.</p>
-        </details>
-      </div>
-    </section>
-  </div>
-  <details id="notes" class="notes" open>
-    <summary>Read the findings and compare all three fixes</summary>
-
-  <section id="about">
-    <h2>What did we check?</h2>
-    <div>
-      <p>Rattle lets you write down the conditions a function assumes and the promises it makes. You decide whether those promises describe the outcome you want.</p>
-      <p>These three illustrative fixes run in an independent browser interpreter. It checks every payment and price from $0 to $255 in whole dollars. A short payment earns no change. This example only calculates change, leaving sale approval and refunds outside its scope. In the promise, subtraction stops at zero. Excluded pairs have no promised result. This exercise uses a small subset of Rattle and produces no AnTT proof.</p>
-      <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">Read the original language guide ↗</a>
-    </div>
-  </section>
-  <!-- discovery:content -->
-<section id="findings" class="findings">
+<main><div class="measure hero">
+  <div><h1>Try Rattle</h1><p>Learn Rattle by testing the rules<br class="wide-break"> behind AI-written code.</p></div>
+  <div class="start"><a class="go" href="./experiments/checkout/">Get Started</a><a href="./learn/what-is-rattle/">What is Rattle?</a></div>
+</div>
+<section class="band green"><div class="measure">
+  <h2>Why Rattle?</h2><div class="columns"><div><h3>Clarity</h3><p>Write down what a program must do. At a checkout, the rule can say exactly how much change a customer should get.</p></div>
+<div><h3>Verification</h3><p>Rattle lets you prove that code follows a written rule. Here, you can test small examples in your browser and see which inputs break a rule.</p></div>
+<div><h3>Judgment</h3><p>Even a perfect proof can miss your goal. Change the rule, keep the code the same and see how a passing check can hide a mistake.</p></div></div>
+</div></section>
+<section class="band violet" id="experiments"><div class="measure">
+  <h2>Try an experiment</h2>
+  <p>Start with the checkout or pick a question. Make a prediction, watch what happens and change the rule. No coding experience required.</p>
+  <div class="columns illustrated"><div><svg viewBox="0 0 128 108" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="#fff6e2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#8577ac" stroke-width="2" d="M9 96h102m5 0h3"/>
+      <rect x="30" y="29" width="68" height="24" rx="4" fill="#43376e"/>
+      <path d="M25 37V10l5 4 5-4 5 4 5-4 5 4v23" fill="#fff6e2"/>
+      <path d="M31 20h13m-13 5h6m5 0h2m-13 6h13" stroke="#2e2459" stroke-width="2"/>
+      <path d="M21 37h33"/>
+      <rect x="59" y="14" width="44" height="23" rx="4" fill="#201a43"/>
+      <path stroke="#76ddc5" d="M72 20h7v11h-7m1-5.5h6m5-5.5h7v11h-7z"/>
+      <path stroke="#ffd36b" d="m107 11 4-5m0 11 6-2"/>
+      <path d="M17 67 28 46q1-2 4-2h64q3 0 4 2l11 21" fill="#594980"/>
+      <g stroke-width="4.5">
+        <path d="M37 51h5m8 0h5m8 0h5m-35 9h6m8 0h6m8 0h6"/>
+        <path stroke="#ffa985" d="M77 51h13m-13 9h17"/>
+      </g>
+      <rect x="16" y="67" width="96" height="27" rx="4" fill="#39305f"/>
+      <rect x="24" y="74" width="54" height="13" rx="2" fill="#201a43" stroke="#76ddc5" stroke-width="2"/>
+      <path d="M43 80.5h16"/>
+      <circle cx="95" cy="80.5" r="5.5" fill="#ffd36b" stroke="none"/>
+      <path d="M95 79v3" stroke="#2e2459" stroke-width="2"/>
+    </g>
+  </svg>
+    <h3>Checkout</h3><p>Can you get no change and still pass the check?</p><a class="go" href="./experiments/checkout/">Find the missing $30</a></div>
+<div><svg viewBox="0 0 128 108" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="#fff6e2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke="#8577ac" stroke-width="2" d="M22 96h3m6 0h75"/>
+      <path d="M60 31h8l2 49H58z" fill="#594980"/>
+      <path d="M44 87q0-7 10-7h20q10 0 10 7" fill="#76ddc5"/>
+      <rect x="36" y="87" width="56" height="7" rx="3" fill="#43376e"/>
+      <path stroke-width="2" d="M64 11v9m-13-7 4 6m22-6-4 6" stroke="#ffd36b"/>
+      <path d="M27 29h74" stroke-width="4"/>
+      <path stroke="#76ddc5" stroke-width="2" d="M39 35h4m6 0h3m24 0h3m6 0h4"/>
+      <circle cx="64" cy="29" r="9" fill="#2e2459"/>
+      <circle cx="64" cy="29" r="4" fill="#ffd36b" stroke="none"/>
+      <path d="M10 61 27 30l17 31m40 0 17-31 17 31" stroke-width="2"/>
+      <path d="M27 31v30m74-30v30" stroke-width="1.8"/>
+      <circle cx="27" cy="29" r="4" fill="#43376e"/>
+      <circle cx="101" cy="29" r="4" fill="#43376e"/>
+      <path d="M7 61h40c-1 8-10 14-20 14S8 69 7 61z" fill="#ffa985"/>
+      <path d="M81 61h40c-1 8-10 14-20 14s-19-6-20-14z" fill="#76ddc5"/>
+      <path stroke="#2e2459" stroke-width="1.8" d="M15 66q3 4 10 5m64-5q3 4 10 5"/>
+    </g>
+  </svg>
+    <h3>Average</h3><p>How can two valid numbers overflow when you add them?</p><a class="go" href="./experiments/average/">Fix the average</a></div>
+<div><svg viewBox="0 0 128 108" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="#fff6e2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke="#8577ac" stroke-width="2" d="M12 96h3m5 0h81m6 0h6"/>
+      <path d="M42 15h23c16 0 28 14 28 32v11L49 79h-7z" fill="#594980"/>
+      <path d="M76 22q8 6 10 15m-14-8q3 3 5 8" stroke="#76ddc5" stroke-width="2"/>
+      <ellipse cx="42" cy="47" rx="28" ry="32" fill="#43376e"/>
+      <ellipse cx="42" cy="47" rx="21" ry="25" stroke="#76ddc5" stroke-width="2"/>
+      <ellipse cx="42" cy="47" rx="11" ry="14" fill="#201a43"/>
+      <path d="M48 36q-10 10 0 21" stroke-width="1.8"/>
+      <path stroke="#ffd36b" d="m95 23 2-7m5 13 6-5m-3 13 8-1"/>
+      <g transform="rotate(-12 76 66) translate(0 -1.5)">
+        <path d="M35 50h80v13a6 6 0 0 0 0 12v13H35V75a6 6 0 0 0 0-12z" fill="#ffa985"/>
+        <path d="M49 51v36m53-36v36" stroke="#2e2459" stroke-dasharray="3 5" stroke-width="1.8"/>
+        <path stroke="#2e2459" stroke-width="3.4" d="M57 62q0-3 4-3h2q4 0 4 4v2c0 4-10 5-10 12h10m14-18h-9v8h5q4 0 4 4v2q0 4-4 4h-5m23-18h-9v8h5q4 0 4 4v2q0 4-4 4h-5"/>
+      </g>
+    </g>
+  </svg>
+    <h3>Tickets</h3><p>What happens when the counter tries to go past 255?</p><a class="go" href="./experiments/counter/">Take a ticket</a></div>
+<div><svg viewBox="0 0 128 108" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="#fff6e2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke="#8577ac" stroke-width="2" d="M14 96h4m6 0h84m6 0h2"/>
+      <g transform="rotate(-9 64 60)">
+        <rect x="15" y="30" width="98" height="58" rx="7" fill="#43376e"/>
+        <path d="M15 48h98v12H15z" fill="#ffa985" stroke-width="2"/>
+        <path d="M41 30h13v58H41z" fill="#ffa985" stroke-width="2"/>
+        <path d="m40 54-15 16 9-1 2 8 12-21 13 21 2-8 9 1-17-17z" fill="#2e2459" stroke="#76ddc5" stroke-width="2"/>
+        <path d="M46 49C45 28 39 12 28 12c-12 0-14 13-7 20l20 20z" fill="#76ddc5"/>
+        <path d="M49 49c1-21 7-37 18-37 12 0 14 13 7 20L54 52z" fill="#76ddc5"/>
+        <path d="M28 22q7 0 12 18m27-18q-7 0-12 18" stroke="#2e2459" stroke-width="2.2"/>
+        <path d="M40 48C9 23 6 43 16 51c6 5 14 5 25 4zM55 48c31-25 34-5 24 3-6 5-14 5-25 4z" fill="#76ddc5"/>
+        <rect x="40" y="42" width="15" height="16" rx="5" fill="#ffd36b"/>
+        <path stroke="#ffd36b" d="M90 71h12m-18 7h18"/>
+      </g>
+      <path d="m86 16 1-7m7 8 5-6m1 8 7-3" stroke="#ffd36b"/>
+    </g>
+  </svg>
+    <h3>Gift card</h3><p>Should a declined purchase ever change your balance?</p><a class="go" href="./experiments/balance/">Check the balance</a></div>
+<div><svg viewBox="0 0 128 108" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="#fff6e2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke="#8577ac" stroke-width="2" d="M6 96h3m6 0h96m5 0h5"/>
+      <path d="M16 49 78 15m-16-3 16 3-6 15" stroke="#ffd36b" stroke-width="3"/>
+      <path stroke="#76ddc5" stroke-width="2" d="m16 39 8-4m7-4 4-2"/>
+      <path d="M11 73 27 65l9 5v16l-16 8-9-5z" fill="#43376e"/>
+      <path d="m11 73 16-8 9 5-16 8z" fill="#ffa985"/>
+      <path d="M20 78v16"/>
+      <path d="m38 60 16-8 9 5v29l-16 8-9-5z" fill="#43376e"/>
+      <path d="m38 60 16-8 9 5-16 8z" fill="#76ddc5"/>
+      <path d="M47 65v29"/>
+      <path d="m65 47 16-8 9 5v42l-16 8-9-5z" fill="#43376e"/>
+      <path d="m65 47 16-8 9 5-16 8z" fill="#ffa985"/>
+      <path d="M74 52v42"/>
+      <path d="m92 34 16-8 9 5v55l-16 8-9-5z" fill="#43376e"/>
+      <path d="m92 34 16-8 9 5-16 8z" fill="#76ddc5"/>
+      <path d="M101 39v55"/>
+      <path stroke="#a697cf" stroke-width="2" d="M25 85v-3m27 3V69m27 16V56m27 29V43"/>
+    </g>
+  </svg>
+    <h3>Sorting</h3><p>Can a sorted list lose a price? Try a small JavaScript model.</p><a class="go" href="./experiments/sort/">Sort the prices</a></div></div>
+</div></section>
+<section class="band white"><div class="measure">
+  <h2>Reviewing AI-written code</h2>
+  <p id="why">If AI can write code and prove it correct, <em>who checks that it’s proving the right thing?</em></p>
+  <a class="textlink" href="./learn/rattle-vs-rust/">Explore Rattle vs Rust →</a>
+</div></section>
+<section class="band red" id="learn"><div class="measure"><h2>Get involved</h2><div class="columns"><div><h3>Read the guide</h3><p>Meet Rattle through a small example. See how one line states what a function promises.</p><a class="go" href="learn/">Learn Rattle</a></div>
+<div><h3>Use an AI agent</h3><p>Give your agent an example to review. Compare its answer with the source and the results for every input.</p><a class="go" href="agents/">For agents</a></div>
+<div><h3>Contribute</h3><p>Improve an explanation, add a test or suggest a better example. Small contributions are welcome.</p><a class="go" href="https://github.com/huseyinasan/rattle-playground">View on GitHub</a></div></div></div></section>
+<section class="band white evidence"><div class="measure"><h2>Check our work</h2>
+  <p>Our playground checks a limited set of inputs locally. It does not run the official Rattle compiler or produce formal proofs.</p>
+  <details id="notes"><summary>See checkout results and the high-score example</summary><section id="findings" class="findings">
 <h2>How can the register pass every check and still owe you money?</h2>
 <p>Fix B only promises never to give back more than you paid. Pay $100 for a $70 purchase and it gives back $0 instead of $30. It passes all 65,536 checks but shortchanges the customer on 32,640 pairs.</p>
 <table><caption>All pairs from 0 to 255 in the local interpreter</caption>
@@ -177,8 +166,7 @@
 </table>
 <p>Only the change is measured. It is the amount paid above the price, or zero for an exact or short payment. Fix A checks exact payments only. Fix C gives the right change for every pair.</p>
 <div class="links"><a href="./index.md">Read the three programs</a><a href="./api/v1/examples/change-b.json">Inspect change fix B data</a></div>
-</section>
-<details id="archive"><summary>Earlier example · High scores</summary>
+</section><details id="archive"><summary>Earlier example · High scores</summary>
 <p>Fix B promises only that the score never decreases. It passes all 65,536 pairs of byte values but misses 32,640 new records. With an old score of 42 and a new score of 180, it saves 42. The game needs 180.</p>
 <section id="score-a"><h3>High score fix A · Narrow the inputs</h3><div class="listing"><pre><code>#[total]
 pub fn best(a: u8, b: u8) -&gt; u8
@@ -206,26 +194,25 @@ pub fn best(a: u8, b: u8) -&gt; u8
 <p>65,536 of 65,536 input combinations pass the contract, 0 are excluded and 0 fail. For (42, 180), the function returns 180. 0 accepted pairs miss the game goal.</p>
 <div class="links"><a href="./playground/#code=eyJpbmRleCI6MCwiY29kZSI6IiNbdG90YWxdXG5wdWIgZm4gYmVzdChhOiB1OCwgYjogdTgpIC0-IHU4XG4gICAgZW5zdXJlcyB7IHJlc3VsdCDiiaEgbWF4IGEgYiB9XG57XG4gICAgaWYgYSA8IGIgeyBiIH0gZWxzZSB7IGEgfVxufSIsImFyZ3MiOls0MiwxODBdfQ">Open in playground →</a>
 <a href="./api/v1/examples/score-c.json">JSON data</a></div></div></section>
-</details><section class="reading" id="learn"><h2>Learn Rattle</h2><ul>
-<li><a href="./experiments/average/">Can a broken average pass every check?</a></li>
-<li><a href="./experiments/counter/">What happens after ticket 255?</a></li>
-<li><a href="./experiments/balance/">Your card was declined. Now what?</a></li>
-<li><a href="./experiments/sort/">Can an empty list pass a sorting check?</a></li>
-<li><a href="./learn/what-is-rattle/">What is Rattle?</a></li>
-<li><a href="./learn/rattle-vs-rust/">Rattle vs Rust</a></li>
-<li><a href="./learn/contracts/">How do requires and ensures work in Rattle?</a></li>
-<li><a href="./learn/hello-world/">How do you print Hello, world! in Rattle?</a></li>
-
-<li><a href="./agents/">Use the examples with an AI agent</a></li>
-</ul></section>
-<!-- /discovery:content -->
-  </details>
-</main>
-<footer class="wrap">
-  <a class="comparison-link" href="./learn/rattle-vs-rust/">Rattle vs Rust · What can an AI agent prove? →</a>
-  An independent, open-source learning project. Unaffiliated with Anthropic. <a href="./about/">About, privacy &amp; licenses</a> <span class="contact"><!-- discovery:contact -->
-<a href="https://github.com/huseyinasan/rattle-playground">Try Rattle on GitHub</a> · <a href="mailto:hello@tryrattle.org">hello@tryrattle.org</a>
-<!-- /discovery:contact --></span>
-</footer>
+</details></details>
+</div></section></main>
+<footer class="site-end"><div class="measure">
+  <div class="columns">
+    <div><h2>Learn Rattle</h2>
+    <a href="./learn/">Learning guide</a>
+    <a href="./#experiments">All experiments</a>
+    <a href="./playground/">Playground</a>
+    <a href="./learn/rattle-vs-rust/">Rattle vs Rust</a></div>
+    <div><h2>For agents</h2><a href="./agents/">Agent guide</a>
+    <a href="index.md">This page in Markdown</a>
+    <a href="./llms.txt">LLM index</a>
+    <a href="./api/v1/index.json">Example data</a></div>
+    <div><h2>Project</h2><a href="./about/">About, privacy &amp; licenses</a>
+    <a href="https://github.com/huseyinasan/rattle-playground">Try Rattle on GitHub</a>
+    <a href="https://github.com/huseyinasan/rattle-playground/issues">Report an issue</a>
+    <a href="mailto:hello@tryrattle.org">hello@tryrattle.org</a></div>
+  </div>
+  <p>Try Rattle is an independent open-source project. Unaffiliated with Anthropic.</p>
+</div></footer>
 </body>
 </html>

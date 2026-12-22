@@ -26,9 +26,9 @@ The browser requests public pages and files from the site host. The playground d
 
 ## What can I reuse?
 
-The original project files use the Apache License 2.0. CodeMirror and the other bundled editor libraries have their own notices.
+The original project files use the Apache License 2.0. CodeMirror and the other bundled editor libraries have their own notices. The Rust website inspired this design. Alfa Slab One and Fira Sans are served locally under the SIL Open Font License.
 
-[Try the checkout](https://tryrattle.org/) · [Apache License 2.0](https://tryrattle.org/LICENSE.txt) · [Editor licenses](https://tryrattle.org/playground/editor-licenses.txt)
+[Try the checkout](https://tryrattle.org/experiments/checkout/) · [Font licenses](https://tryrattle.org/fonts/LICENSE.txt) · [Design inspiration](https://rust-lang.org/) · [Apache License 2.0](https://tryrattle.org/LICENSE.txt) · [Editor licenses](https://tryrattle.org/playground/editor-licenses.txt)
 
 Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.
 

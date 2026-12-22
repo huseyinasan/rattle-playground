@@ -19,13 +19,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tryrattle.org/#website","url":"https://tryrattle.org/","name":"Try Rattle","inLanguage":"en","publisher":{"@type":"Organization","name":"Try Rattle","url":"https://tryrattle.org/","email":"hello@tryrattle.org","sameAs":"https://github.com/huseyinasan/rattle-playground"}},{"@type":"AboutPage","@id":"https://tryrattle.org/about/#page","url":"https://tryrattle.org/about/","name":"About Try Rattle","description":"Contact Try Rattle, learn what the browser checks and see how the playground handles saved edits, shared links and open-source licenses.","inLanguage":"en","isPartOf":{"@id":"https://tryrattle.org/#website"}}]}</script>
 <link rel="icon" href="../playground/logo.svg">
 <link rel="stylesheet" href="../review.css">
+<link rel="stylesheet" href="../site.css">
 <script defer src="../local-links.js"></script>
 </head>
-<body>
-<header><div class="wrap bar">
-<a class="brand" href="../"><img src="../playground/logo.svg" alt="" width="34" height="34">Try Rattle</a>
-<nav><a href="../#learn">Learn</a><a href="../agents/">For agents</a><a class="open" href="../playground/">Open playground ↗</a></nav>
-</div></header>
+<body class="document">
+<header class="mast">
+<a class="brand" href="../" aria-label="Try Rattle home"><img src="../playground/logo.svg" alt="" width="59" height="59">Try Rattle</a>
+<nav aria-label="Main"><a href="../learn/">Learn</a><a href="../playground/">Playground</a><a href="../#experiments">Experiments</a><a href="../learn/rattle-vs-rust/">Rattle vs Rust</a><a href="../agents/">For Agents</a><a href="https://github.com/huseyinasan/rattle-playground">GitHub</a><a href="../about/" aria-current="location">About</a></nav>
+</header>
 <main class="wrap">
 <article class="lesson">
 <p class="eyebrow">Project notes &nbsp; / &nbsp; Privacy and licenses</p>
@@ -35,23 +36,39 @@
 <section id="privacy"><h2>What stays on my device?</h2><p>The playground runs your example in your browser. It saves edits to built-in examples, input values and your chosen theme in local browser storage when available. Edits to an imported example are not saved automatically. Download a .rt copy to keep it. To remove local saves, close the playground and clear site data for Try Rattle in your browser settings.</p></section>
 <section id="sharing"><h2>What does Share include?</h2><p>Copy link puts the code and input values into the part of the link after #. Anyone with that link can read them. Links can remain in browser history and messages. Keep secrets and personal information out of the editor.</p></section>
 <section id="requests"><h2>What leaves my browser?</h2><p>The browser requests public pages and files from the site host. The playground does not submit your code to a server. There is no site analytics script or tracking cookie in this build. External links open other sites. If you use a browser assistant, check what you share with that service.</p></section>
-<section id="licenses"><h2>What can I reuse?</h2><p>The original project files use the Apache License 2.0. CodeMirror and the other bundled editor libraries have their own notices.</p></section><div class="links"><a href="../">Try the checkout</a> <a href="../LICENSE.txt">Apache License 2.0</a> <a href="../playground/editor-licenses.txt">Editor licenses</a></div>
+<section id="licenses"><h2>What can I reuse?</h2><p>The original project files use the Apache License 2.0. CodeMirror and the other bundled editor libraries have their own notices. The Rust website inspired this design. Alfa Slab One and Fira Sans are served locally under the SIL Open Font License.</p></section><div class="links"><a href="../experiments/checkout/">Try the checkout</a> <a href="../fonts/LICENSE.txt">Font licenses</a> <a href="https://rust-lang.org/">Design inspiration</a> <a href="../LICENSE.txt">Apache License 2.0</a> <a href="../playground/editor-licenses.txt">Editor licenses</a></div>
 <p class="scope">Try Rattle uses an independent, finite browser interpreter. It does not run the official Rattle compiler or produce AnTT proofs.</p>
 </article>
 <section class="reading" id="learn"><h2>Continue exploring</h2><ul>
-<li><a href="../experiments/average/">Can a broken average pass every check?</a></li>
-<li><a href="../experiments/counter/">What happens after ticket 255?</a></li>
-<li><a href="../experiments/balance/">Your card was declined. Now what?</a></li>
-<li><a href="../experiments/sort/">Can an empty list pass a sorting check?</a></li>
 <li><a href="../learn/what-is-rattle/">What is Rattle?</a></li>
 <li><a href="../learn/rattle-vs-rust/">Rattle vs Rust</a></li>
 <li><a href="../learn/contracts/">How do requires and ensures work in Rattle?</a></li>
 <li><a href="../learn/hello-world/">How do you print Hello, world! in Rattle?</a></li>
-<li><a href="../">Where’s my $30 in change?</a></li>
-<li><a href="../agents/">Use the examples with an AI agent</a></li>
+<li><a href="../experiments/checkout/">Where’s my $30 in change?</a></li>
+<li><a href="../experiments/average/">Can a broken average pass every check?</a></li>
+<li><a href="../experiments/counter/">What happens after ticket 255?</a></li>
+<li><a href="../experiments/balance/">Your card was declined. Now what?</a></li>
+<li><a href="../experiments/sort/">Can an empty list pass a sorting check?</a></li>
+<li><a href="../agents/">Try Rattle for agents</a></li>
 </ul></section>
 </main>
-<footer class="wrap">Try Rattle is an independent open-source project. Unaffiliated with Anthropic.
-<div class="links"><a href="index.md">Markdown</a><a href="../llms.txt">LLM index</a><a href="../api/v1/index.json">Example data</a><a href="https://github.com/huseyinasan/rattle-playground">Try Rattle on GitHub</a><a href="mailto:hello@tryrattle.org">hello@tryrattle.org</a></div></footer>
+<footer class="site-end"><div class="measure">
+  <div class="columns">
+    <div><h2>Learn Rattle</h2>
+    <a href="../learn/">Learning guide</a>
+    <a href="../#experiments">All experiments</a>
+    <a href="../playground/">Playground</a>
+    <a href="../learn/rattle-vs-rust/">Rattle vs Rust</a></div>
+    <div><h2>For agents</h2><a href="../agents/">Agent guide</a>
+    <a href="index.md">This page in Markdown</a>
+    <a href="../llms.txt">LLM index</a>
+    <a href="../api/v1/index.json">Example data</a></div>
+    <div><h2>Project</h2><a href="../about/">About, privacy &amp; licenses</a>
+    <a href="https://github.com/huseyinasan/rattle-playground">Try Rattle on GitHub</a>
+    <a href="https://github.com/huseyinasan/rattle-playground/issues">Report an issue</a>
+    <a href="mailto:hello@tryrattle.org">hello@tryrattle.org</a></div>
+  </div>
+  <p>Try Rattle is an independent open-source project. Unaffiliated with Anthropic.</p>
+</div></footer>
 </body>
 </html>

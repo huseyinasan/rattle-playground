@@ -1,4 +1,5 @@
 'use strict'
+const securityHeaders = require('./headers.cjs')
 const {ids, catalog, checkExample} = require('./check.cjs')
 const origin = 'https://tryrattle.org'
 const comparisonPath = '/learn/'+require('./rust-comparison.cjs').slug+'/'
@@ -151,9 +152,10 @@ ${pages.map(p=>`- [${p.title}](${origin+p.path}index.md): ${p.description}`).joi
 - [Official Rattle guide](${source}): Language reference from Anthropic.
 - [Upstream threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md): Assumptions and limitations.
 `)
-  const machineHeaders = '  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff'
+  const machineHeaders = '  Access-Control-Allow-Origin: *'
+  const globalHeaders = Object.entries(securityHeaders).map(([key,value])=>'  '+key+': '+value).join('\n')
   outputs.set('/_headers',`/*
-  Referrer-Policy: strict-origin-when-cross-origin
+${globalHeaders}
   Link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"
 
 /.well-known/api-catalog
@@ -175,7 +177,6 @@ ${machineHeaders}
 /downloads/tryrattle-check.cjs
   Content-Disposition: attachment; filename="tryrattle-check.cjs"
   Content-Type: text/plain; charset=utf-8
-  X-Content-Type-Options: nosniff
 
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8

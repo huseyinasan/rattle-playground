@@ -31,7 +31,15 @@ test('candidate rejects missing files, extra drafts and private references',()=>
   for (const text of ['.private/notes','CODEX_HANDOFF.md','http://127.0.0.1/','/Users/example']) {
     assert.throws(()=>inspect('app.js',Buffer.from(text)),/Private or local/)
   }
+  for (const prefix of ['CLOUDFLARE_API_TOKEN=', 'ghp_', 'github_pat_']) {
+    const dummy = prefix+'x'.repeat(64)
+    assert.throws(()=>inspect('notes.md',Buffer.from(dummy)),error=>
+      error.message.includes('Private or local') && !error.message.includes(dummy))
+  }
   assert.throws(()=>inspect('index.html',Buffer.from('<script src="https://example.org/metrics.js"></script>')),/External/)
+  assert.throws(()=>inspect('site.css',Buffer.from('a {background:url(//example.org/icon)}')),/External/)
+  assert.throws(()=>inspect('site.css',Buffer.from('@import "https://example.org/site.css"')),/External/)
+  assert.throws(()=>inspect('index.html',Buffer.from('<button onclick="start()">Start</button>')),/Inline/)
   assert.doesNotThrow(()=>inspect('index.html',Buffer.from('<a href="https://example.org/">Source</a>')))
 })
 test('input map has a keyboard description and the share dialog has a title',()=>{

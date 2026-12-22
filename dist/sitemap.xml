@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tryrattle.org/</loc></url>
+  <url><loc>https://tryrattle.org/learn/</loc></url>
+  <url><loc>https://tryrattle.org/experiments/checkout/</loc></url>
   <url><loc>https://tryrattle.org/experiments/average/</loc></url>
   <url><loc>https://tryrattle.org/experiments/counter/</loc></url>
   <url><loc>https://tryrattle.org/experiments/balance/</loc></url>
